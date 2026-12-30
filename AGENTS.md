@@ -32,7 +32,8 @@ The v2.0 folder structure exists; most of it is still a placeholder. Know which 
 | `lab/` | **Built.** Practice exercises mirroring `app/`'s capabilities — its own `uv` project, no tests |
 | `website/` | Own npm project. Astro builds and deploys, but the **content is still v1.0** |
 | `client/` | **Built.** `streamlit/` (`uv`) and `web/` (npm), both for `app/api.py` |
-| `deploy/`, `docs/` | Placeholders. See the phase noted in each README |
+| `deploy/` | Built. Host files and the hosting guide. `deploy/build.py` copies the agent into the Azure folders; never edit `deploy/build/` |
+| `docs/` | Placeholder. See the phase noted in its README |
 
 Each project folder owns its environment. `app/`, `lab/` and `client/streamlit/` are
 separate `uv` projects; `website/` and `client/web/` are separate npm projects. They share

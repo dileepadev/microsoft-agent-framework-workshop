@@ -29,7 +29,7 @@ The site linked above still serves the v1.0 content until the v2.0 rebuild lands
 | [website/](website/) | Teaching content and presentation — own npm project | v1.0 content, rebuild pending |
 | [lab/](lab/) | Participant practice exercises — own `uv` project | **Built** |
 | [client/](client/) | Two clients for the same API: Streamlit and Vite + React | **Built** |
-| [deploy/](deploy/) | Render, Docker and Azure hosting | Not yet built |
+| [deploy/](deploy/) | Hosting on FastAPI Cloud, Render and Azure | Built, not deployed |
 | [docs/](docs/) | Facilitator materials | Not yet built |
 
 Each project folder carries its own isolated environment, so one broken install cannot take down

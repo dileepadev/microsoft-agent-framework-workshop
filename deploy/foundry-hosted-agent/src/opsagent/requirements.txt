@@ -1,0 +1,12 @@
+# These need a newer Agent Framework core, and version 2 of `mcp`, than app/ is
+# locked to. That is why this host installs its own packages. The hosting package
+# is a release candidate, so every version is fixed to one that was tested.
+agent-framework-core==1.29.0
+agent-framework-foundry-hosting-responses==1.0.0rc2
+agent-framework-foundry-hosting==1.0.0rc1
+agent-framework-foundry==2.1.0
+agent-framework-openai==1.19.1
+agent-framework-gemini==1.0.0b261112
+agent-framework-ollama==1.0.0b261112
+azure-identity==1.27.1
+python-dotenv==1.2.5

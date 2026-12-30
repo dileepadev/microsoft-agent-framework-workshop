@@ -1,0 +1,32 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+#
+# In the Render dashboard: New > Blueprint, pick your fork, and set the
+# Blueprint path to deploy/render.yaml.
+
+services:
+  - type: web
+    name: opsagent
+    runtime: docker
+    plan: free
+    region: singapore # choose the one closest to your users
+
+    # Both paths start at the root of the repository.
+    dockerfilePath: ./app/Dockerfile
+    dockerContext: ./app
+
+    healthCheckPath: /health
+
+    envVars:
+      # `sync: false` makes Render ask for the value. It is never stored here.
+      - key: LLM_API_KEY
+        sync: false
+
+      - key: LLM_PROVIDER
+        value: google
+      - key: LLM_MODEL
+        value: gemini-flash-latest
+
+      # The address of your deployed client, for example
+      # https://your-client.vercel.app
+      - key: ALLOWED_ORIGINS
+        sync: false

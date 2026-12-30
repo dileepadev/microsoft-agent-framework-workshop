@@ -1,0 +1,2 @@
+# deploy/build.py adds the agent's locked packages below.
+azure-functions>=1.21.0

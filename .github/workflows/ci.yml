@@ -133,3 +133,51 @@ jobs:
       - run: npm test
 
       - run: npm run build
+
+  # Nothing is deployed here. This starts the agent the way each host does, and
+  # asks if it is healthy. Neither check calls a model, so the key is made up.
+  hosting:
+    name: hosting (${{ matrix.host }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [docker, azure-functions, foundry-hosted-agent]
+    env:
+      LLM_PROVIDER: openai
+      LLM_API_KEY: not-a-real-key
+      LLM_MODEL: not-a-real-model
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Build the image and start it
+        if: matrix.host == 'docker'
+        run: |
+          docker build -t opsagent app
+          docker run -d --name opsagent -p 8000:8000 -e LLM_PROVIDER -e LLM_API_KEY -e LLM_MODEL opsagent
+          curl -sS --fail --retry 20 --retry-delay 2 --retry-all-errors localhost:8000/health \
+            || { docker logs opsagent; exit 1; }
+
+      - name: Assemble the folder and load the function
+        if: matrix.host == 'azure-functions'
+        run: |
+          cd "$(python3 deploy/build.py azure-functions)"
+          uv venv --python 3.13
+          uv pip install -r requirements.txt
+          uv run --no-project python -c "
+          import function_app
+          [function] = function_app.app.get_functions()
+          print(function.get_trigger().get_dict_repr())"
+
+      - name: Assemble the folder and start the host server
+        if: matrix.host == 'foundry-hosted-agent'
+        run: |
+          cd "$(python3 deploy/build.py foundry-hosted-agent)/src/opsagent"
+          uv venv --python 3.13
+          uv pip install -r requirements.txt
+          uv run --no-project python main.py > server.log 2>&1 &
+          curl -sS --fail --retry 30 --retry-delay 2 --retry-all-errors localhost:8088/readiness \
+            || { cat server.log; exit 1; }

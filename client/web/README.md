@@ -54,4 +54,5 @@ npm run build
 ```
 
 `dist/` is what you deploy. To publish it under a path, pass the path to the build:
-`npm run build -- --base=/some/path/`.
+`npm run build -- --base=/some/path/`. The steps for Vercel and GitHub Pages are in
+[deploy/](../../deploy/README.md#deploy-the-client).

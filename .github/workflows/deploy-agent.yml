@@ -1,0 +1,37 @@
+name: Deploy agent to FastAPI Cloud
+
+# Runs only when you start it, from the Actions tab of your fork. Add two secrets
+# first: FASTAPI_CLOUD_TOKEN and FASTAPI_CLOUD_APP_ID. The model key does not
+# belong here. Set it on FastAPI Cloud. See deploy/README.md.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Let a running deployment finish instead of stopping it during the upload.
+concurrency:
+  group: deploy-agent
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - run: uv sync --locked
+
+      # Waits for the build, so a failed deployment fails this step too.
+      - run: uv run --no-sync fastapi deploy
+        env:
+          FASTAPI_CLOUD_TOKEN: ${{ secrets.FASTAPI_CLOUD_TOKEN }}
+          FASTAPI_CLOUD_APP_ID: ${{ secrets.FASTAPI_CLOUD_APP_ID }}
