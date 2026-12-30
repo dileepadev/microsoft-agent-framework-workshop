@@ -18,7 +18,7 @@ Swapping the model is a change to `.env`. No code moves.
 | [providers.py](providers.py) | The provider factory — the only file that knows a vendor exists |
 | [agent.py](agent.py) | OpsAgent |
 | [tools.py](tools.py) | `@tool` functions |
-| [mcp.py](mcp.py) | Microsoft Learn MCP server |
+| [learn_mcp.py](learn_mcp.py) | Microsoft Learn MCP server |
 | [memory.py](memory.py) | Sessions, history and user memory |
 | [workflow.py](workflow.py) | The triage workflow |
 | [harness.py](harness.py) | OpsAgent as a Harness agent |
@@ -78,8 +78,9 @@ Together, Fireworks, DeepSeek, xAI, LM Studio, vLLM and anything else that
 speaks the OpenAI wire format — set `LLM_BASE_URL` and go.
 
 Free tiers worth knowing about now that GitHub Models is gone: Google AI Studio,
-Groq, Cerebras, OpenRouter and Mistral. Ollama and Foundry Local need no key at
-all.
+Groq and OpenRouter (checked on 30 December 2026). Cerebras now gives trial
+credit instead, and needs a payment method. Ollama and Foundry Local need no key
+at all.
 
 ### Two rules the factory enforces
 
@@ -110,7 +111,7 @@ none of it changes when the provider does.
 data and say so in their output, because an agent that reports an invented Azure
 status as fact is worse than one with no tools.
 
-**MCP** — the [Microsoft Learn server](mcp.py), hosted by Microsoft and needing no
+**MCP** — the [Microsoft Learn server](learn_mcp.py), hosted by Microsoft and needing no
 key, so it works the same for everyone. It connects lazily, which is why an agent
 holding MCP tools is used with `async with`.
 

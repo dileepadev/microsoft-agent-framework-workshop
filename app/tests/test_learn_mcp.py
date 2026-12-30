@@ -8,9 +8,13 @@ the tool is constructed correctly and attached where the framework expects it.
 
 from __future__ import annotations
 
+import importlib
+from importlib.metadata import packages_distributions
+from pathlib import Path
+
 from agent_framework import MCPStreamableHTTPTool
 
-from mcp import LEARN_MCP_NAME, LEARN_MCP_URL, create_learn_mcp
+from learn_mcp import LEARN_MCP_NAME, LEARN_MCP_URL, create_learn_mcp
 
 
 def test_points_at_the_hosted_learn_server():
@@ -42,3 +46,21 @@ def test_tool_is_an_async_context_manager():
 def test_approval_mode_is_configurable():
     """Read-only by default; a stateful server should require approval."""
     assert create_learn_mcp(approval_mode="always_require") is not None
+
+
+def test_the_mcp_sdk_is_installed_and_not_shadowed():
+    """
+    Agent Framework imports the SDK only when it connects.
+
+    So a missing `mcp` package, or a local module with the same name, passes
+    every other test here and then breaks the first real run.
+    """
+    module = importlib.import_module("mcp.client.streamable_http")
+    assert hasattr(module, "streamable_http_client")
+
+
+def test_no_module_here_hides_an_installed_package():
+    """This project is flat, so its file names compete with every dependency."""
+    app_dir = Path(__file__).resolve().parents[1]
+    local = {path.stem for path in app_dir.glob("*.py")}
+    assert not local & set(packages_distributions())

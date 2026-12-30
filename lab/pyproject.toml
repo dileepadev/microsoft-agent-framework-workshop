@@ -17,6 +17,9 @@ dependencies = [
     "agent-framework-gemini>=1.0.0b260813",
     # Beta. The offline fallback when the wifi gives out.
     "agent-framework-ollama>=1.0.0b260813",
+    # Core only imports this when an MCP tool connects, and lists it under its
+    # `all` extra, so nothing else here would install it. Same range as core's.
+    "mcp>=1.24.0,<2",
     "python-dotenv>=1.1.0",
 ]
 

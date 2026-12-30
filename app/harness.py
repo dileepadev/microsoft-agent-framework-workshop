@@ -31,7 +31,7 @@ from agent_framework import (
     create_harness_agent,
 )
 
-from mcp import create_learn_mcp
+from learn_mcp import create_learn_mcp
 from memory import DEFAULT_STORAGE_DIR, create_history_provider
 from providers import create_chat_client
 from tools import OPSAGENT_TOOLS
