@@ -15,9 +15,8 @@ Changes are organized into the following categories:
 
 ## [1.0] - 2026-08-15
 
-The initial release (#1): a complete, working example of the workshop's one
-idea — never run an agent inside the HTTP request — from the FastAPI backend
-through to two deployed frontends and the teaching site that explains it.
+The first edition of the workshop: ten modules that build OpsAgent on GitHub Models, with four
+chat interfaces and an Azure Functions hosting sample to run locally.
 
 ### Added
 
