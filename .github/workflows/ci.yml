@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    name: Markdown and links
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Lint Markdown
+        uses: DavidAnson/markdownlint-cli2-action@v25
+
+      - name: Check relative links and anchors
+        run: python3 scripts/check_links.py
+
+  app:
+    name: app (${{ matrix.install }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # Participants install only their own provider, so both must work.
+        include:
+          - install: base
+            flags: ""
+          - install: all providers
+            flags: --all-extras
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - run: uv sync --locked ${{ matrix.flags }}
+
+      - run: uvx ruff check --isolated --select E9,F .
+
+      - run: uv run --no-sync pytest
+
+  lab:
+    name: lab
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: lab
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - run: uv sync --locked
+
+      # exercise.py files import what the participant is about to use.
+      - run: uvx ruff check --isolated --select E9,F --per-file-ignores 'exercise.py:F401' .
+
+      # There is no test suite here by design. This only proves that every
+      # exercise and solution still loads against the locked packages.
+      - name: Load every exercise and solution
+        run: |
+          uv run --no-sync python - <<'PY'
+          import importlib
+          from pathlib import Path
+
+          names = sorted(p.parent.name for p in Path("exercises").glob("*/exercise.py"))
+          assert len(names) == 7, names
+          for name in names:
+              for part in ("exercise", "solution"):
+                  importlib.import_module(f"exercises.{name}.{part}")
+              print("ok", name)
+          importlib.import_module("mcp.client.streamable_http")
+          PY

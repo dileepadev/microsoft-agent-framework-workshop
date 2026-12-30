@@ -27,7 +27,7 @@ The site linked above still serves the v1.0 content until the v2.0 rebuild lands
 | --- | --- | --- |
 | [app/](app/) | The demo OpsAgent project — own `uv` project | **Built** |
 | [website/](website/) | Teaching content and presentation — own npm project | v1.0 content, rebuild pending |
-| [lab/](TODO.md) | Participant practice exercises — own `uv` project | Not yet built |
+| [lab/](lab/) | Participant practice exercises — own `uv` project | **Built** |
 | [client/](client/) | Agent usage surfaces: Streamlit and Vite + React | Not yet built |
 | [deploy/](deploy/) | Render, Docker and Azure hosting | Not yet built |
 | [docs/](docs/) | Facilitator materials | Not yet built |

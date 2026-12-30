@@ -6,7 +6,9 @@ Build a three-step `WorkflowBuilder` pipeline — a deterministic step, an
 agent step, a deterministic step — that routes a support message to the
 right topic before an agent answers it.
 
-    tag_input  →  SupportAgent  →  capture_output
+```text
+tag_input  →  SupportAgent  →  capture_output
+```
 
 ## Concepts
 
