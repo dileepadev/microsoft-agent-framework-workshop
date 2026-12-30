@@ -1,0 +1,46 @@
+---
+/**
+ * A diagram, drawn in the browser so that it follows the light and dark theme.
+ * `label` describes it for people who cannot see it.
+ */
+interface Props {
+  chart: string;
+  label: string;
+}
+const { chart, label } = Astro.props;
+---
+
+<figure class="diagram not-content" role="img" aria-label={label} data-chart={chart}></figure>
+
+<script>
+  import mermaid from "mermaid";
+
+  let count = 0;
+
+  async function draw() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "base",
+      themeVariables: {
+        darkMode: dark,
+        fontFamily: "Inter Variable, sans-serif",
+        background: dark ? "#0c0c11" : "#ffffff",
+        primaryColor: dark ? "#1e1b4b" : "#eef2ff",
+        primaryTextColor: dark ? "#e0e7ff" : "#1e1b4b",
+        primaryBorderColor: "#6366f1",
+        lineColor: dark ? "#818cf8" : "#4f46e5",
+        clusterBkg: dark ? "#15151d" : "#f9fafb",
+        clusterBorder: dark ? "#383a47" : "#e5e7eb",
+        edgeLabelBackground: dark ? "#0c0c11" : "#ffffff",
+      },
+    });
+    for (const figure of document.querySelectorAll<HTMLElement>("[data-chart]")) {
+      const { svg } = await mermaid.render(`diagram-${count++}`, figure.dataset.chart!);
+      figure.innerHTML = svg;
+    }
+  }
+
+  draw();
+  new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ["data-theme"] });
+</script>

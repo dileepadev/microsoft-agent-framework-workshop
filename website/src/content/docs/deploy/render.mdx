@@ -1,0 +1,38 @@
+---
+title: Render
+description: A free web service, set up from a file in the repository.
+---
+
+import { Aside, Steps } from "@astrojs/starlight/components";
+import Source from "../../../components/Source.astro";
+
+You need a [Render](https://render.com/) account and a fork of the
+[repository](https://github.com/dileepadev/microsoft-agent-framework-workshop).
+
+<Steps>
+
+1. In the [Render dashboard](https://dashboard.render.com), choose **New > Blueprint** and select
+   your fork.
+
+2. Set the Blueprint path to `deploy/render.yaml`.
+
+3. Enter your `LLM_API_KEY`. For `ALLOWED_ORIGINS`, enter `http://localhost:5173` for now.
+
+4. Apply it, and wait for the build to finish.
+
+5. Open `/health` on the address Render gives you.
+
+</Steps>
+
+<Aside type="caution" title="The free service sleeps">
+  After 15 minutes without visitors it stops, and the next visitor waits about a minute. It also
+  loses its files, so conversations are gone. Open `/health` a few minutes before a demo.
+</Aside>
+
+## The file
+
+<Source file="deploy/render.yaml" />
+
+To use another provider, change `LLM_PROVIDER` and `LLM_MODEL` in the file, or in the dashboard.
+
+**Next:** [Deploy the client](../client/)

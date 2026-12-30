@@ -1,0 +1,50 @@
+---
+title: Sessions and memory
+description: How the agent remembers a conversation, and what it keeps after a restart.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Source from "../../../components/Source.astro";
+
+Each call to a model starts from nothing. If an agent seems to remember, that is because code sent
+the earlier messages again.
+
+There are two kinds of remembering, and they are easy to mix up.
+
+| | What it is | Example |
+| --- | --- | --- |
+| **History** | The conversation, sent again on every turn | "You asked about error 429" |
+| **Memory** | A fact kept outside the conversation | "The user's name is Sam" |
+
+History grows with every message. Memory stays small, because it keeps only what matters.
+
+## Sessions
+
+A **session** is one conversation, with an id. Send the same id and the conversation continues.
+
+```python
+session = agent.create_session()
+await agent.run("My name is Sam.", session=session)
+await agent.run("What is my name?", session=session)
+```
+
+## A small memory
+
+A context provider runs before and after each turn. This one looks for the user's name, then adds it
+to the instructions from then on.
+
+<Source file="app/memory.py" name="UserMemoryProvider" />
+
+It is a small example, not a full memory system. For searching past conversations, use a memory
+integration instead.
+
+## After a restart
+
+OpsAgent writes conversations to JSON files in `app/.sessions/`. Stop the program, start it again
+with the same session id, and it continues.
+
+<Aside type="caution" title="Files are not a database">
+  Many hosts delete local files when they restart or deploy, and two servers do not share them. For
+  real users, replace the two factory functions in `app/memory.py` with a database integration. The
+  agent does not change.
+</Aside>

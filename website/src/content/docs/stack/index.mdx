@@ -1,0 +1,61 @@
+---
+title: Architecture
+description: The parts of the project and how a question travels through them.
+---
+
+import Mermaid from "../../../components/Mermaid.astro";
+
+<Mermaid
+  label="Streamlit and React clients call api.py. The API and the command line both use agent.py. The agent uses tools.py, learn_mcp.py and memory.py, and gets its model from providers.py, which reads config.py."
+  chart={`flowchart TB
+  ST[client/streamlit] --> API[api.py]
+  RE[client/web] --> API
+  CLI[Command line] --> AG
+  API --> AG[agent.py]
+  API --> WF[workflow.py]
+  AG --> TO[tools.py]
+  AG --> MC[learn_mcp.py]
+  AG --> ME[memory.py]
+  AG --> PR[providers.py]
+  WF --> PR
+  PR --> CO[config.py and .env]
+  MC -.-> LE[(Microsoft Learn)]
+  ME -.-> FI[(JSON files)]
+  PR -.-> MO[(Your model)]`}
+/>
+
+Only `providers.py` knows that model companies exist. Only `api.py` knows about HTTP. That is what
+makes each part replaceable.
+
+## One question, step by step
+
+1. The client sends the message, and the session id if there is one.
+2. `api.py` loads that session. One turn runs at a time in each conversation.
+3. The agent adds its instructions, the history and what it remembers about the user.
+4. The model answers, or asks for a tool. The framework runs the tool and asks again.
+5. The answer is sent back as it is written.
+6. The session is saved.
+
+## The folders
+
+| Folder | What is in it |
+| --- | --- |
+| [`app/`](https://github.com/dileepadev/microsoft-agent-framework-workshop/tree/main/app) | The agent and its API |
+| [`client/`](https://github.com/dileepadev/microsoft-agent-framework-workshop/tree/main/client) | The Streamlit and React pages |
+| [`lab/`](https://github.com/dileepadev/microsoft-agent-framework-workshop/tree/main/lab) | Exercises |
+| [`deploy/`](https://github.com/dileepadev/microsoft-agent-framework-workshop/tree/main/deploy) | Files for each host |
+| [`docs/`](https://github.com/dileepadev/microsoft-agent-framework-workshop/tree/main/docs) | Notes for people who present the workshop |
+| [`website/`](https://github.com/dileepadev/microsoft-agent-framework-workshop/tree/main/website) | This site and the slides |
+
+`app/`, `lab/`, both clients and `website/` install their packages separately. A problem in one does
+not affect the others.
+
+## What it is built with
+
+| Part | Choice |
+| --- | --- |
+| Agent | [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/) for Python |
+| Documentation search | [Microsoft Learn MCP server](https://learn.microsoft.com/training/support/mcp) |
+| API | [FastAPI](https://fastapi.tiangolo.com/) |
+| Clients | [Streamlit](https://streamlit.io/), and [React](https://react.dev/) with [Vite](https://vite.dev/) |
+| Python packages | [uv](https://docs.astral.sh/uv/) |

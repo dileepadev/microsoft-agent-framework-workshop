@@ -1,0 +1,45 @@
+---
+/**
+ * Shows one function, class or constant from the repository, read when the site
+ * is built. The page cannot drift from the code: if the name is gone, the build
+ * fails.
+ *
+ *   <Source file="app/agent.py" name="create_ops_agent" />
+ *
+ * Long docstrings are left out unless `docstring` is set.
+ */
+import { Code } from "@astrojs/starlight/components";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+interface Props {
+  file: string;
+  name?: string;
+  docstring?: boolean;
+}
+const { file, name, docstring = false } = Astro.props;
+
+const lines = readFileSync(path.resolve("..", file), "utf8").trimEnd().split("\n");
+
+function pick(symbol: string): string[] {
+  const start = lines.findIndex((line) =>
+    new RegExp(`^(?:(?:async )?def |class )?${symbol}\\b\\s*[(:=]`).test(line),
+  );
+  if (start === -1) throw new Error(`${file} has no top-level "${symbol}"`);
+
+  let first = start;
+  while (lines[first - 1]?.startsWith("@")) first--;
+
+  // The block goes on while lines are indented, blank, or close a bracket.
+  let end = start + 1;
+  while (end < lines.length && /^(\s|$|[)\]}])/.test(lines[end])) end++;
+  return lines.slice(first, end);
+}
+
+let code = (name ? pick(name) : lines).join("\n").trimEnd();
+if (!docstring) code = code.replace(/^( +)"""\n[\s\S]*?"""\n+/m, "");
+
+const lang = { ".py": "python", ".yaml": "yaml", ".ts": "ts" }[path.extname(file)] ?? "text";
+---
+
+<Code code={code} lang={lang} title={file} />

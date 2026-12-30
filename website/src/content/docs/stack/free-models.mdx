@@ -1,0 +1,64 @@
+---
+title: Free models
+description: Where to get a model without paying, now that GitHub Models is gone.
+---
+
+Checked on 30 December 2026. Free plans change often, so look at the provider's own page before a
+workshop.
+
+| Provider | Free? | Set `LLM_PROVIDER` to |
+| --- | --- | --- |
+| [Google AI Studio](https://aistudio.google.com/) | Yes, with limits | `google` |
+| [Groq](https://console.groq.com/docs/rate-limits) | Yes, with limits | `openai-compatible` |
+| [OpenRouter](https://openrouter.ai/docs/api/reference/limits) | Models that end in `:free`, 50 requests a day | `openai-compatible` |
+| [Ollama](https://ollama.com/) | Yes, on your own machine | `ollama` |
+| [Foundry Local](https://learn.microsoft.com/azure/foundry-local/what-is-foundry-local) | Yes, on your own machine | `foundry-local` |
+| [Mistral](https://docs.mistral.ai/) | We could not confirm it | `openai-compatible` |
+| [Cerebras](https://inference-docs.cerebras.ai/) | No. $5 of credit for 30 days, and it needs a payment method | `openai-compatible` |
+
+## What we suggest
+
+**In a workshop:** Google AI Studio. One key per person, because the limits apply to each project.
+
+**As a backup:** Ollama. It needs no internet once the model is downloaded, so download it at home:
+
+```bash
+ollama pull llama3.2
+```
+
+**To show a swap:** Groq, because it is fast and uses a different client from Gemini.
+
+## Settings
+
+```ini title="Google AI Studio"
+LLM_PROVIDER=google
+LLM_API_KEY=your-key
+LLM_MODEL=gemini-flash-latest
+```
+
+```ini title="Groq"
+LLM_PROVIDER=openai-compatible
+LLM_API_KEY=your-key
+LLM_MODEL=openai/gpt-oss-120b
+LLM_BASE_URL=https://api.groq.com/openai/v1
+```
+
+```ini title="OpenRouter"
+LLM_PROVIDER=openai-compatible
+LLM_API_KEY=your-key
+LLM_MODEL=the-id-of-a-model-that-ends-in:free
+LLM_BASE_URL=https://openrouter.ai/api/v1
+```
+
+```ini title="Ollama"
+LLM_PROVIDER=ollama
+LLM_MODEL=llama3.2
+```
+
+## The limits you will meet
+
+- **An agent makes several calls for each question.** A limit of 50 requests a day is fewer than 50
+  questions.
+- **Free often means your data is used.** Google uses free-tier content to improve its products. Do
+  not send private or work data.
+- **The error is 429.** Wait a minute, or change the provider in `.env`.

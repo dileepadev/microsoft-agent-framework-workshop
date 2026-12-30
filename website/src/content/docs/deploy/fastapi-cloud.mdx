@@ -1,0 +1,55 @@
+---
+title: FastAPI Cloud
+description: Deploy the app folder as it is.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+
+You need a [FastAPI Cloud](https://fastapicloud.com/) account.
+
+<Steps>
+
+1. Sign in, then deploy, from the `app` folder:
+
+   ```bash
+   cd app
+   uv run fastapi login
+   uv run fastapi deploy
+   ```
+
+   The first time, it asks you to create an app. It has no model settings yet, so it cannot start.
+   The next step fixes that.
+
+2. Add your settings:
+
+   ```bash
+   uv run fastapi cloud env set --no-redeploy LLM_PROVIDER google
+   ```
+
+   ```bash
+   uv run fastapi cloud env set --no-redeploy LLM_MODEL gemini-flash-latest
+   ```
+
+   ```bash
+   uv run fastapi cloud env set --secret --value-stdin LLM_API_KEY
+   ```
+
+   The last one waits for you to paste the key, so the key does not end up in your terminal's
+   history. Then it deploys again.
+
+3. Open `/health` on the address it gives you. You should see your provider and model.
+
+</Steps>
+
+To deploy again after a change, run `uv run fastapi deploy`. The tool does not upload your `.env`.
+
+## From GitHub
+
+Your fork contains a workflow that deploys when you start it.
+
+1. Create a deploy token for your app on FastAPI Cloud.
+2. In your fork, open **Settings > Secrets and variables > Actions** and add `FASTAPI_CLOUD_TOKEN`
+   and `FASTAPI_CLOUD_APP_ID`.
+3. Open **Actions > Deploy agent to FastAPI Cloud** and choose **Run workflow**.
+
+**Next:** [Deploy the client](../client/)

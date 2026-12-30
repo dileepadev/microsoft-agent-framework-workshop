@@ -1,0 +1,49 @@
+---
+title: Model providers
+description: The nine providers and the settings each one needs.
+---
+
+Four settings in `.env` cover every provider:
+
+| Setting | Meaning |
+| --- | --- |
+| `LLM_PROVIDER` | Which provider to use |
+| `LLM_API_KEY` | Your key |
+| `LLM_MODEL` | The model's name |
+| `LLM_BASE_URL` | The address, for providers that need one |
+
+## The list
+
+| `LLM_PROVIDER` | Provider | Also needs | Install |
+| --- | --- | --- | --- |
+| `google` | Google AI Studio (Gemini) | Key | Included |
+| `openai` | OpenAI | Key | Included |
+| `azure-openai` | Azure OpenAI | Key, address | Included |
+| `openai-compatible` | Groq, OpenRouter, Mistral, LM Studio and others | Key, address | Included |
+| `ollama` | Ollama, on your machine | Nothing | Included |
+| `anthropic` | Anthropic (Claude) | Key | `uv sync --extra anthropic` |
+| `foundry` | Microsoft Foundry | Address, `az login` | `uv sync --extra foundry` |
+| `foundry-local` | Foundry Local, on your machine | Its runtime | `uv sync --extra foundry-local` |
+| `bedrock` | Amazon Bedrock | AWS credentials | `uv sync --extra bedrock` |
+
+All of them need `LLM_MODEL`. An example block for each is in
+[`app/.env.example`](https://github.com/dileepadev/microsoft-agent-framework-workshop/blob/main/app/.env.example).
+
+:::note[What was tested]
+Automated tests check that each client is set up correctly, without calling it. The one exception is
+Foundry Local, whose client needs its runtime. Real answers were tested with Ollama only.
+:::
+
+## Things to know
+
+- **Azure OpenAI:** `LLM_MODEL` is the name of your *deployment*, which can differ from the model's
+  name.
+- **Foundry:** there is no key. You sign in with `az login`, so this provider works on your machine
+  and not on a remote host.
+- **Bedrock:** the region and credentials come from your AWS settings, not from `LLM_API_KEY`.
+- **Local models:** not all of them can use tools. `llama3.2` and `qwen3:4b` can.
+
+## Any other provider
+
+If it says it is "OpenAI compatible", use `openai-compatible` with its address. If it is not, add one
+entry to `app/providers.py`. Nothing else changes.

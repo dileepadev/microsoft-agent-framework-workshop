@@ -1,0 +1,60 @@
+---
+title: Tools and MCP
+description: Let the agent call your functions, and use tools that somebody else runs.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Source from "../../../components/Source.astro";
+
+A model only knows what it was trained on. Tools let it do something: check a service, read a page,
+start a job.
+
+## Your own functions
+
+Add `@tool` to a Python function and the agent can use it.
+
+<Source file="app/tools.py" name="check_azure_service_health" docstring />
+
+The model reads three things to decide when to call it:
+
+- the function's name
+- its docstring
+- the description of each parameter
+
+Write them as carefully as you write code. A vague description gives you a tool that is never
+called, or called with the wrong values.
+
+<Aside type="note" title="This tool does not check Azure">
+  Its answer is made up for the workshop, and it says so. An agent that presents invented data as
+  fact is worse than an agent with no tools.
+</Aside>
+
+### Ask before acting
+
+`approval_mode="never_require"` means the tool runs without asking. That is fine here, because these
+tools only read. A tool that deploys, deletes or sends something should use `"always_require"`, so
+that a person confirms each call.
+
+## Tools that somebody else runs
+
+**MCP** (Model Context Protocol) is a standard way to offer tools over a connection. If a service
+has an MCP server, any agent that supports MCP can use it. You do not write a wrapper.
+
+Microsoft runs one for its documentation, and it needs no key:
+
+<Source file="app/learn_mcp.py" name="create_learn_mcp" />
+
+OpsAgent can now search current documentation instead of answering from memory.
+
+Creating the object does not connect to anything. The agent connects when it is first used, which is
+why you open it with `async with`.
+
+## Which one to use
+
+| Use | When |
+| --- | --- |
+| A Python function | The code is yours, and only your agent needs it |
+| An MCP server | The tools already exist, or several agents share them |
+
+Treat text that comes back from any tool as untrusted. A web page can contain sentences written to
+mislead your agent.

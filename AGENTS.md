@@ -24,25 +24,18 @@ the concept, show the finished project, walk the build steps. No live coding.
 
 ## Layout
 
-The v2.0 folder structure exists; most of it is still a placeholder. Know which is which.
-
 | Path | Status |
 | --- | --- |
 | `app/` | **Built.** The demo OpsAgent project — its own `uv` project, with tests |
 | `lab/` | **Built.** Practice exercises mirroring `app/`'s capabilities — its own `uv` project, no tests |
-| `website/` | Own npm project. Astro builds and deploys, but the **content is still v1.0** |
+| `website/` | **Built.** Astro Starlight site and the slides in `public/slides/` — its own npm project |
 | `client/` | **Built.** `streamlit/` (`uv`) and `web/` (npm), both for `app/api.py` |
-| `deploy/` | Built. Host files and the hosting guide. `deploy/build.py` copies the agent into the Azure folders; never edit `deploy/build/` |
-| `docs/` | Placeholder. See the phase noted in its README |
+| `deploy/` | **Built.** Host files and the hosting guide. `deploy/build.py` copies the agent into the Azure folders; never edit `deploy/build/` |
+| `docs/` | **Built.** Plain files for the person presenting |
 
 Each project folder owns its environment. `app/`, `lab/` and `client/streamlit/` are
 separate `uv` projects; `website/` and `client/web/` are separate npm projects. They share
 nothing — install in whichever one you're editing.
-
-> [!IMPORTANT]
-> `website/src/content/docs/` is the v1.0 workshop, written against the retired GitHub Models
-> endpoint with one provider hardcoded — exactly what this edition exists to undo. It is served
-> live until Phase 6 replaces it, so leave it working, but never copy patterns out of it.
 
 ## Toolchain
 
@@ -82,8 +75,14 @@ nothing — install in whichever one you're editing.
 ## Docs
 
 - Update [app/README.md](app/README.md) alongside any change to the provider contract.
-- Teaching content is `website/src/content/docs/`, surfaced by the `docs` content collection in
-  `website/src/content/config.ts`. Root `docs/` is for facilitator materials, not participants.
+- Teaching content is `website/src/content/docs/` (`.mdx`), in the order set by the sidebar in
+  `website/astro.config.mjs`. Root `docs/` is for the person presenting, not for participants.
+- Show code from the repository with `<Source file="app/agent.py" name="create_ops_agent" />`
+  instead of pasting it. It is read at build time, so renaming a function fails the build.
+- `npm run build` in `website/` fails on a broken internal link or heading.
+- Slides carry their own time budget in `data-minutes`, and together they must stay at 60. Moving a
+  slide means updating the times on the agenda slide and in `docs/run-of-show.md`.
+- State what was tested and what was not. Do not write that a deployment works unless it was done.
 - The site deploys to GitHub Pages from `website/` via `.github/workflows/docs.yml`. Moving or
   renaming anything under `website/` means checking that workflow.
 

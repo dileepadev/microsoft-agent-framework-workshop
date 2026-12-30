@@ -1,0 +1,47 @@
+---
+title: Choose a host
+description: Compare the hosts, and what to do before you put an agent online.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+| Host | Choose it when | Free? | Conversations |
+| --- | --- | --- | --- |
+| [FastAPI Cloud](fastapi-cloud/) | You want the fewest steps | See [their pricing](https://fastapicloud.com/) | On the server's disk |
+| [Render](render/) | You want a free web service | Yes. It sleeps after 15 minutes | Lost when it sleeps |
+| [Azure Container Apps](azure/#container-apps) | You use Azure and containers | Has a free monthly amount | Lost on a restart |
+| [Azure Functions](azure/#functions) | You already run Functions | Has a free monthly amount | Lost on a restart |
+| [Foundry Hosted Agents](foundry/) | You want Microsoft to run the agent | No | Kept by Foundry |
+
+The first four run the same HTTP API, so both clients work with them. Foundry uses its own protocol.
+
+<Aside type="caution" title="What was tested">
+  None of these was deployed to its cloud from this repository. The Docker image, the Azure Functions
+  code and the Foundry code were each run on a local machine. The deployment commands come from each
+  host's documentation, checked on 30 December 2026. The full list is in
+  [`deploy/README.md`](https://github.com/dileepadev/microsoft-agent-framework-workshop/blob/main/deploy/README.md#what-was-tested).
+</Aside>
+
+## Before you deploy
+
+1. **Set a spending limit** at your model provider. The API has no sign-in, so anyone who finds the
+   address can use your quota.
+2. **Keep `.env` on your machine.** Type the values into the host's settings.
+3. **Use a hosted model.** Ollama and Foundry Local run on your computer, and the host cannot reach
+   them.
+
+## Settings
+
+| Setting | Example | Secret |
+| --- | --- | --- |
+| `LLM_PROVIDER` | `google` | No |
+| `LLM_API_KEY` | Your key | **Yes** |
+| `LLM_MODEL` | `gemini-flash-latest` | No |
+| `LLM_BASE_URL` | Only if your provider needs it | No |
+| `ALLOWED_ORIGINS` | `https://your-client.vercel.app` | No |
+
+`ALLOWED_ORIGINS` lists the web pages that may call your agent. Set it after you
+[deploy the client](client/).
+
+The `anthropic`, `foundry` and `bedrock` providers are not installed on these hosts by default. The
+others need no extra step.

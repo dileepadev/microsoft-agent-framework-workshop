@@ -14,4 +14,4 @@ Shared rules change in `AGENTS.md`, never here.
 - Run the API with the FastAPI CLI: `uv run fastapi dev api.py`. Not `uvicorn`.
 - Only `app/providers.py` may name a model vendor.
 - Never hardcode a default model name.
-- `website/src/content/docs/` still holds the superseded v1.0 edition — don't copy patterns from it.
+- On the site, show repository code with `<Source />` instead of pasting it.

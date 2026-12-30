@@ -1,0 +1,70 @@
+---
+title: The idea
+description: Why the agent should not know which model, interface or host it uses.
+---
+
+import Mermaid from "../../../components/Mermaid.astro";
+
+> **One agent core. Swap the model, swap the surface, swap the host.**
+
+## What went wrong before
+
+The first edition of this workshop called one address, `https://models.github.ai/inference`. It was
+free, it was easy, and it was written directly into the agent.
+
+GitHub Models was retired on 30 July 2026. Every example stopped working on the same day.
+
+The mistake was not choosing GitHub Models. Services close, prices change, and model names expire.
+The mistake was that changing the provider meant changing the agent.
+
+## What this edition does
+
+The agent sits in the middle. Three things around it can change.
+
+<Mermaid
+  label="OpsAgent in the centre. Clients such as the command line, Streamlit and React reach it from one side, it calls any model provider on the other, and it runs on any host."
+  chart={`flowchart LR
+  subgraph S[Surface]
+    CLI[Command line]
+    ST[Streamlit]
+    RE[React]
+  end
+  subgraph H[Host]
+    A((OpsAgent))
+  end
+  subgraph M[Model]
+    G[Gemini]
+    O[OpenAI, Claude, ...]
+    L[Local model]
+  end
+  CLI --> A
+  ST --> A
+  RE --> A
+  A --> G
+  A --> O
+  A --> L`}
+/>
+
+| To change | You edit | The agent's code |
+| --- | --- | --- |
+| The model | `.env` | Stays the same |
+| The surface | Which client you start | Stays the same |
+| The host | Which file in `deploy/` you use | Stays the same |
+
+## What Microsoft Agent Framework is
+
+[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/) is an open-source toolkit
+for building AI agents. It works in Python and .NET, with Go in public preview. This workshop uses
+Python.
+
+It has four main parts:
+
+| Part | What it is for | Page |
+| --- | --- | --- |
+| **Agents** | One assistant that answers, and calls tools when it needs to | [Agents](agents/) |
+| **Workflows** | Steps you know in advance, some of them done by an agent | [Workflows](workflows/) |
+| **Harness** | An agent that plans and works through a longer task | [The Harness](harness/) |
+| **Integrations** | Connections to models, tools and other services | [Tools and MCP](tools-and-mcp/) |
+
+If a plain function can do the job, write the function. Use an agent when the request can take many
+forms and you cannot list them all.

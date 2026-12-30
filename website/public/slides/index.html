@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slides · Microsoft Agent Framework Workshop</title>
+    <meta name="description" content="One agent core. Swap the model, swap the surface, swap the host." />
+    <link rel="stylesheet" href="assets/css/slides.css" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  </head>
+
+  <!--
+    data-minutes on each slide is its time budget. They add up to 60, and the
+    timer (T) reads them. The section names come from the .divider slides.
+    The order to cut in, when you run late, is in docs/run-of-show.md.
+  -->
+  <body>
+    <div id="progress"></div>
+    <div id="ticks"></div>
+    <div id="timer" class="hidden"></div>
+    <div id="counter"></div>
+    <div id="watermark">Microsoft Agent Framework Workshop</div>
+    <div id="overview" class="hidden"></div>
+    <div id="notes" class="hidden"></div>
+
+    <div id="controls">
+      <span id="seclabel"></span>
+      <button type="button" class="ctrl" id="btn-prev" title="Previous slide (←)" aria-label="Previous slide">‹</button>
+      <button type="button" class="ctrl" id="btn-next" title="Next slide (→)" aria-label="Next slide">›</button>
+      <button type="button" class="ctrl" id="btn-agenda" title="Agenda (A)" aria-label="Go to agenda">⌂</button>
+      <button type="button" class="ctrl" id="btn-overview" title="All slides (O)" aria-label="All slides">⊞</button>
+      <button type="button" class="ctrl" id="btn-notes" title="Speaker notes (N)" aria-label="Speaker notes">≡</button>
+    </div>
+
+    <div id="help" class="hidden">
+      <div>
+        <h3>Keyboard</h3>
+        <table>
+          <tr><td><kbd>→</kbd> <kbd>←</kbd> <kbd>Space</kbd></td><td>next and previous</td></tr>
+          <tr><td><kbd>A</kbd></td><td>agenda</td></tr>
+          <tr><td><kbd>O</kbd></td><td>all slides</td></tr>
+          <tr><td><kbd>N</kbd></td><td>speaker notes</td></tr>
+          <tr><td><kbd>T</kbd></td><td>start or pause the timer</td></tr>
+          <tr><td><kbd>F</kbd></td><td>full screen</td></tr>
+          <tr><td><kbd>P</kbd></td><td>print, or save as PDF</td></tr>
+          <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>first and last slide</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>close</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <main id="stage">
+      <section class="slide title" data-title="Title" data-minutes="1">
+        <div class="kicker">Workshop · 60 minutes</div>
+        <h1>Building agents with Microsoft Agent Framework</h1>
+        <p class="big mt">One agent core. Swap the model, swap the surface, swap the host.</p>
+        <div class="speaker mt">
+          <img class="speaker-avatar" src="assets/img/speaker.webp" alt="" width="64" height="64" />
+          <div>
+            <div class="speaker-name">Dileepa Bandara</div>
+            <div class="speaker-role">AI Engineer · <a href="https://dileepa.dev">dileepa.dev</a></div>
+          </div>
+        </div>
+        <div class="notes">
+          <p>Start the timer with T. One sentence about yourself, then go straight to the next slide.</p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="It stopped working" data-minutes="2">
+        <div class="kicker">30 July 2026</div>
+        <h2>This workshop stopped working</h2>
+        <pre><span class="c"># every example in the first edition</span>
+base_url = <span class="s">"https://models.github.ai/inference"</span></pre>
+        <p class="mt">GitHub Models was retired. Playground, catalogue, API: all gone, for everyone.</p>
+        <p>Nothing was wrong with our agent. <strong>The address was written inside it.</strong></p>
+        <div class="notes">
+          <ul>
+            <li>True story. Tell it plainly: the workshop you are in could not be run at all.</li>
+            <li>Ask: who has a project that depends on one model provider?</li>
+            <li>The mistake was not choosing GitHub Models. It was needing a rewrite to leave.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="slide oneidea center" data-title="The idea" data-minutes="1">
+        <div class="lead">One agent core.<br />Swap the <em>model</em>, the <em>surface</em>, the <em>host</em>.</div>
+        <div class="notes">
+          <p>The whole session is this sentence. Surface means whatever people use to reach the agent: a terminal, a web page, a chat app.</p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="The framework in four parts" data-minutes="2">
+        <h2>Agent Framework has four parts</h2>
+        <div class="cols">
+          <div class="card"><h3>Agents</h3><p>Answer a question, and call tools when they need to.</p></div>
+          <div class="card"><h3>Workflows</h3><p>Steps you know in advance. Some of them use an agent.</p></div>
+          <div class="card"><h3>Harness</h3><p>An agent that plans and works through a longer task.</p></div>
+          <div class="card"><h3>Integrations</h3><p>Connections to models, tools and other services.</p></div>
+        </div>
+        <p class="mt">Open source, from Microsoft. Python and .NET, with Go in preview.</p>
+        <div class="notes">
+          <p>Only name them here. Each one comes back later with code. The Integrations part is what makes swapping possible.</p>
+        </div>
+      </section>
+
+      <section class="slide" id="agenda" data-title="Agenda" data-minutes="1">
+        <h2>The next hour</h2>
+        <div class="agenda">
+          <button type="button" class="ag-row" data-goto="s-agent"><span class="ag-time">0:07</span><span class="ag-what"><b>One agent</b><span>What it is, and how ours is built</span></span><span class="ag-go">→</span></button>
+          <button type="button" class="ag-row" data-goto="s-model"><span class="ag-time">0:15</span><span class="ag-what"><b>Swap the model</b><span>Nine providers, four settings</span></span><span class="ag-go">→</span></button>
+          <button type="button" class="ag-row" data-goto="s-more"><span class="ag-time">0:25</span><span class="ag-what"><b>Give it more to do</b><span>Tools, memory, workflow, Harness</span></span><span class="ag-go">→</span></button>
+          <button type="button" class="ag-row" data-goto="s-surface"><span class="ag-time">0:37</span><span class="ag-what"><b>Swap the surface</b><span>One API, two clients</span></span><span class="ag-go">→</span></button>
+          <button type="button" class="ag-row" data-goto="s-host"><span class="ag-time">0:43</span><span class="ag-what"><b>Swap the host</b><span>Five places to run it</span></span><span class="ag-go">→</span></button>
+          <button type="button" class="ag-row" data-goto="s-end"><span class="ag-time">0:53</span><span class="ag-what"><b>Wrap up</b><span>What is new, where to start, questions</span></span><span class="ag-go">→</span></button>
+        </div>
+        <div class="notes">
+          <p>Say that nobody needs to type along. Everything is on the site, with the same steps. Press A at any time to come back here.</p>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------ -->
+      <section class="slide divider" id="s-agent" data-minutes="0.5">
+        <div class="step-no">1</div>
+        <h1>One agent</h1>
+        <div class="notes"><p>Say the section name and move on.</p></div>
+      </section>
+
+      <section class="slide" data-title="A model and an agent" data-minutes="2.5">
+        <h2>A model answers. An agent can act.</h2>
+        <div class="flow">
+          <span class="node">Question</span><span class="arrow">→</span>
+          <span class="node accent">Model</span><span class="arrow">⇄</span>
+          <span class="node">Framework runs a tool</span><span class="arrow">→</span>
+          <span class="node">Answer</span>
+        </div>
+        <ul class="mt">
+          <li>The model gets text and returns text. That is all it does.</li>
+          <li>It can <strong>ask</strong> for a tool. The framework decides whether to run it.</li>
+          <li>This repeats until the model has what it needs.</li>
+        </ul>
+        <div class="notes">
+          <ul>
+            <li>The key point for beginners: the model never runs anything itself.</li>
+            <li>That is also why approval is possible. Your code is in the middle.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="slide" data-title="OpsAgent in code" data-minutes="2">
+        <h2>What is missing from this code?</h2>
+        <pre><span class="k">return</span> <span class="f">Agent</span>(
+    client=<span class="f">create_chat_client</span>(),
+    name=<span class="s">"OpsAgent"</span>,
+    instructions=OPSAGENT_INSTRUCTIONS,
+    tools=agent_tools,
+    context_providers=context_providers,
+)</pre>
+        <p class="mt">No company name. No key. No model name.</p>
+        <div class="notes">
+          <ul>
+            <li>Let people look for a few seconds before you answer.</li>
+            <li>This is shortened from app/agent.py. OpsAgent helps with operations work: errors, deployments, service health.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="slide demo" data-title="Demo: ask a question" data-minutes="3">
+        <div class="kicker">Demo 1</div>
+        <h2>Ask it something</h2>
+        <pre>cd app
+uv run python -m agent <span class="s">"What should I check before deploying a Container App?"</span></pre>
+        <p class="mt">Watch the first line. It names the provider and the model.</p>
+        <div class="notes">
+          <ul>
+            <li>Have this typed already. Run it, and talk while it answers.</li>
+            <li>The checklist comes from a Python function, not from the model.</li>
+            <li>No internet? Use the Ollama terminal you prepared.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------ -->
+      <section class="slide divider" id="s-model" data-minutes="0.5">
+        <div class="step-no">2</div>
+        <h1>Swap the model</h1>
+        <div class="notes"><p>This is the most important section. Do not cut it.</p></div>
+      </section>
+
+      <section class="slide" data-title="Four settings" data-minutes="2">
+        <h2>Four settings, nine providers</h2>
+        <div class="cols">
+          <pre class="sm"><span class="c"># Gemini</span>
+LLM_PROVIDER=<span class="s">google</span>
+LLM_API_KEY=<span class="s">...</span>
+LLM_MODEL=<span class="s">gemini-flash-latest</span></pre>
+          <pre class="sm"><span class="c"># a model on this laptop</span>
+LLM_PROVIDER=<span class="s">ollama</span>
+LLM_MODEL=<span class="s">llama3.2</span></pre>
+        </div>
+        <p class="mt">Google, OpenAI, Azure OpenAI, Anthropic, Foundry, Foundry Local, Bedrock, Ollama, and anything that is OpenAI compatible.</p>
+        <div class="notes">
+          <p>The last one covers Groq, OpenRouter, Mistral, LM Studio and many more. The fourth setting is LLM_BASE_URL, for providers that need an address.</p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="One function knows" data-minutes="2">
+        <h2>One function knows that providers exist</h2>
+        <pre><span class="k">def</span> <span class="f">create_chat_client</span>(settings=<span class="k">None</span>):
+    resolved = settings <span class="k">or</span> Settings.<span class="f">from_env</span>()
+    spec = <span class="f">get_spec</span>(resolved.provider)
+    <span class="f">_check_configured</span>(spec, resolved)
+    client_class = <span class="f">load_client_class</span>(spec)
+    <span class="k">return</span> spec.<span class="f">build</span>(client_class, resolved)</pre>
+        <ul class="mt">
+          <li><strong>Missing setting?</strong> It stops and names the setting.</li>
+          <li><strong>No default model.</strong> Model names expire, and so would the default.</li>
+        </ul>
+        <div class="notes">
+          <p>You could write this yourself in an afternoon. The point is to have the boundary, before you need it.</p>
+        </div>
+      </section>
+
+      <section class="slide demo" data-title="Demo: change the provider" data-minutes="4">
+        <div class="kicker">Demo 2</div>
+        <h2>Same question, different model</h2>
+        <ol>
+          <li>Open <code>app/.env</code></li>
+          <li>Replace the provider block</li>
+          <li>Run the same command</li>
+        </ol>
+        <p class="mt">No Python file was opened.</p>
+        <div class="notes">
+          <ul>
+            <li>Never show a real key. Have two .env files ready, outside the editor, and copy one over the other.</li>
+            <li>Point at the first line of the output: the provider changed.</li>
+            <li>The answers will differ. That is normal, and worth saying: a swap is easy, but test your prompts again.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Free models" data-minutes="2">
+        <h2>Free models, now that GitHub Models is gone</h2>
+        <table>
+          <tr><th>Provider</th><th>Free?</th><th>Good to know</th></tr>
+          <tr><td>Google AI Studio</td><td>Yes, with limits</td><td>Your free content improves its products</td></tr>
+          <tr><td>Groq</td><td>Yes, with limits</td><td>Very fast</td></tr>
+          <tr><td>OpenRouter</td><td>Models ending in <code>:free</code></td><td>50 requests a day</td></tr>
+          <tr><td>Ollama, Foundry Local</td><td>Yes</td><td>On your machine, no internet needed</td></tr>
+        </table>
+        <p class="small mt">Checked on 30 December 2026. Free plans change often.</p>
+        <div class="notes">
+          <p>Check these again on the day before the session. One question can use several requests, because each tool call is another round trip.</p>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------ -->
+      <section class="slide divider" id="s-more" data-minutes="0.5">
+        <div class="step-no">3</div>
+        <h1>Give it more to do</h1>
+        <div class="notes"><p>If you are late here, cut the Harness slide first.</p></div>
+      </section>
+
+      <section class="slide" data-title="Tools" data-minutes="2">
+        <h2>A tool is a function with a good description</h2>
+        <pre><span class="n">@tool</span>(approval_mode=<span class="s">"never_require"</span>)
+<span class="k">def</span> <span class="f">diagnose_error</span>(
+    error_code: Annotated[str, Field(description=<span class="s">"HTTP status or ..."</span>)],
+    service: Annotated[str, Field(description=<span class="s">"The Azure service ..."</span>)],
+) -> str:
+    <span class="s">"""Diagnose a common error code and return ... steps."""</span></pre>
+        <ul class="mt">
+          <li>The model reads the name, the docstring and the descriptions.</li>
+          <li>Does it write or delete? Use <code>always_require</code>, so a person confirms.</li>
+        </ul>
+        <div class="notes">
+          <p>Two of our tools return made-up data, and they say so in the answer. Never let an agent present invented data as real.</p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="MCP" data-minutes="1.5">
+        <h2>MCP: tools somebody else runs</h2>
+        <pre><span class="f">MCPStreamableHTTPTool</span>(
+    name=<span class="s">"microsoft_learn"</span>,
+    url=<span class="s">"https://learn.microsoft.com/api/mcp"</span>,
+)</pre>
+        <p class="mt">Now the agent searches current Microsoft documentation. No key, and no code to maintain.</p>
+        <div class="notes">
+          <p>MCP is a standard, so the same server works with other agents and editors. Treat what comes back as untrusted text.</p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Memory" data-minutes="2">
+        <h2>Remembering is sending it again</h2>
+        <div class="cols">
+          <div class="card"><h3>History</h3><p>The conversation so far, sent with every question. It keeps growing.</p></div>
+          <div class="card"><h3>Memory</h3><p>One fact, such as your name. Added to the instructions each time.</p></div>
+        </div>
+        <p class="mt">Ours are JSON files. Restart the program, send the same session id, and it continues.</p>
+        <div class="notes">
+          <p>Be honest about the limit: files are not a database. Many hosts delete them on a restart. You will see that again in section 5.</p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Workflow" data-minutes="3">
+        <h2>Know the steps? Use a workflow.</h2>
+        <div class="flow">
+          <span class="node">Question</span><span class="arrow">→</span>
+          <span class="node">Severity <span class="small">Python</span></span><span class="arrow">→</span>
+          <span class="node accent">Advice <span class="small">model</span></span><span class="arrow">→</span>
+          <span class="node">Output <span class="small">Python</span></span>
+        </div>
+        <pre class="mt">classify_severity(<span class="s">"The checkout API is down"</span>)   <span class="c"># CRITICAL, every time</span></pre>
+        <p class="mt">Only one step needs a model. The rest is free, fast and easy to test.</p>
+        <div class="notes">
+          <p>Ask the room: would you let a model decide whether to wake someone at 3 am? A keyword match is simple, but you can test it.</p>
+        </div>
+      </section>
+
+      <section class="slide" id="harness" data-title="Harness" data-minutes="3">
+        <h2>Know only the goal? Use the Harness.</h2>
+        <div class="cols">
+          <ul>
+            <li>Plans, and keeps a to-do list</li>
+            <li>Shortens long conversations</li>
+            <li>Saves notes in files</li>
+            <li>Asks before it acts</li>
+          </ul>
+          <pre class="sm"><span class="f">create_harness_agent</span>(
+    client=client,
+    tools=tools,
+    history_provider=history,
+    file_memory_store=notes,
+)</pre>
+        </div>
+        <p class="mt">It is still a normal agent, with more parts attached. It also makes more model calls.</p>
+        <div class="notes">
+          <p><b>First to cut.</b> If you are late, say one sentence: "The Harness is an agent that plans its own steps", and go on. That saves two and a half minutes.</p>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------ -->
+      <section class="slide divider" id="s-surface" data-minutes="0.5">
+        <div class="step-no">4</div>
+        <h1>Swap the surface</h1>
+        <div class="notes"><p>Surface: whatever people use to reach the agent.</p></div>
+      </section>
+
+      <section class="slide" data-title="One API" data-minutes="1.5">
+        <h2>Put one API in front of it</h2>
+        <table>
+          <tr><th>Route</th><th>What it does</th></tr>
+          <tr><td><code>GET /health</code></td><td>Names the provider and the model</td></tr>
+          <tr><td><code>POST /chat</code></td><td>Answers in one piece</td></tr>
+          <tr><td><code>POST /chat/stream</code></td><td>Sends the answer as it is written</td></tr>
+          <tr><td><code>POST /triage</code></td><td>Runs the workflow</td></tr>
+        </table>
+        <p class="mt">The agent did not change. <code>api.py</code> is one more way to reach it.</p>
+        <div class="notes">
+          <p>A Teams bot or a mobile app would call the same four routes.</p>
+        </div>
+      </section>
+
+      <section class="slide demo" data-title="Demo: two clients" data-minutes="4">
+        <div class="kicker">Demo 3</div>
+        <h2>Two pages, one agent</h2>
+        <div class="cols">
+          <div class="card"><h3>Streamlit</h3><p>Python. <code>localhost:8501</code></p></div>
+          <div class="card"><h3>React</h3><p>TypeScript. <code>localhost:5173</code></p></div>
+        </div>
+        <ol class="mt">
+          <li>"My name is Sam. Diagnose error 429 on Cosmos DB."</li>
+          <li>"What is my name?"</li>
+        </ol>
+        <div class="notes">
+          <ul>
+            <li>Have the API and both pages running before the session.</li>
+            <li>Point at the line that says which tool was used.</li>
+            <li>Late? Show only one page.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------ -->
+      <section class="slide divider" id="s-host" data-minutes="0.5">
+        <div class="step-no">5</div>
+        <h1>Swap the host</h1>
+        <div class="notes"><p>Do not arrive here later than 0:48. This section is the promise in the title.</p></div>
+      </section>
+
+      <section class="slide" data-title="Five hosts" data-minutes="2">
+        <h2>Five places to run it</h2>
+        <table>
+          <tr><th>Host</th><th>Choose it when</th><th>You add</th></tr>
+          <tr><td>FastAPI Cloud</td><td>You want the fewest steps</td><td>Nothing</td></tr>
+          <tr><td>Render</td><td>You want a free service</td><td><code>render.yaml</code></td></tr>
+          <tr><td>Azure Container Apps</td><td>You use containers on Azure</td><td><code>Dockerfile</code></td></tr>
+          <tr><td>Azure Functions</td><td>You already run Functions</td><td><code>function_app.py</code></td></tr>
+          <tr><td>Foundry Hosted Agents</td><td>Microsoft should run the agent</td><td><code>main.py</code></td></tr>
+        </table>
+        <div class="notes">
+          <p>The first four run our API. Foundry is different: it runs the agent itself and has its own protocol, so our two pages do not work with it.</p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="The host file" data-minutes="2">
+        <h2>The host is a few lines</h2>
+        <div class="cols">
+          <div>
+            <h3>Azure Functions</h3>
+            <pre class="sm">api = <span class="f">create_app</span>(storage_dir=...)
+app = func.<span class="f">AsgiFunctionApp</span>(
+    app=api, ...
+)</pre>
+          </div>
+          <div>
+            <h3>Foundry</h3>
+            <pre class="sm">agent = <span class="f">create_ops_agent</span>(
+    client=..., with_memory=<span class="k">False</span>
+)
+<span class="f">ResponsesHostServer</span>(agent).<span class="f">run</span>()</pre>
+          </div>
+        </div>
+        <p class="mt">The same <code>agent.py</code> is behind both.</p>
+        <div class="notes">
+          <p>Both were run on a local machine for this workshop. Neither was deployed from this repository, and the site says so. If you deploy one before the session, say that instead.</p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Before you deploy" data-minutes="2">
+        <h2>Before you put it online</h2>
+        <ul>
+          <li><strong>Set a spending limit.</strong> There is no sign-in, so anyone with the address can use your quota.</li>
+          <li><strong>Never commit <code>.env</code>.</strong> Type the values into the host's settings.</li>
+          <li><strong>Expect to lose conversations.</strong> Free hosts sleep, and files disappear.</li>
+          <li><strong>Local models stay at home.</strong> A host cannot reach Ollama on your laptop.</li>
+        </ul>
+        <div class="notes">
+          <p>The first point matters most. Real users need real sign-in. We left it out to keep the example small.</p>
+        </div>
+      </section>
+
+      <section class="slide demo" data-title="Demo: a deployed agent" data-minutes="3.5">
+        <div class="kicker">Demo 4</div>
+        <h2>The same agent, online</h2>
+        <pre>cd app
+uv run fastapi deploy</pre>
+        <p class="mt">Then open <code>/health</code>, and point the React page at the new address.</p>
+        <div class="notes">
+          <ul>
+            <li>Deploy the day before. Show the running result, and walk through the command. Do not wait for a build in front of the room.</li>
+            <li>Nothing deployed? Run the Docker image locally and open /health there.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------ -->
+      <section class="slide divider" id="s-end" data-minutes="0.5">
+        <div class="step-no">6</div>
+        <h1>Wrap up</h1>
+        <div class="notes"><p>Keep at least three minutes for questions.</p></div>
+      </section>
+
+      <section class="slide" data-title="What is new" data-minutes="2">
+        <h2>What is new</h2>
+        <ul>
+          <li><strong>Go joined.</strong> Agent Framework for Go is in public preview.</li>
+          <li><strong>Foundry Hosted Agents</strong> are generally available.</li>
+          <li><strong>Foundry's visual workflows</strong> retired on 1 December 2026. Microsoft recommends Agent Framework instead.</li>
+        </ul>
+        <p class="mt">Two services retired in one year. Expect the next one.</p>
+        <div class="notes">
+          <p>Checked on 30 December 2026, with links on the site under "What is new". The visual designer retired; YAML workflows can still run as a hosted agent. The Python package for hosted agents is still a release candidate.</p>
+        </div>
+      </section>
+
+      <section class="slide title" data-title="Start here" data-minutes="4">
+        <div class="cols" style="grid-template-columns: 1fr 300px; align-items: center">
+          <div>
+            <h2>Keep what you own away from what you rent</h2>
+            <ol>
+              <li>Get a free key, or install Ollama</li>
+              <li>Follow the eight steps on the site</li>
+              <li>Try the seven exercises in <code>lab/</code></li>
+            </ol>
+            <p class="mt"><a href="https://dileepadev.github.io/microsoft-agent-framework-workshop/">dileepadev.github.io/microsoft-agent-framework-workshop</a></p>
+            <p class="big mt">Questions?</p>
+          </div>
+          <div class="qr"><img src="../workshop-link-qr.svg" alt="QR code for the workshop site" /></div>
+        </div>
+        <div class="notes">
+          <p>Leave this slide up during questions, so people can scan the code.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="assets/js/slides.js"></script>
+  </body>
+</html>
