@@ -31,9 +31,10 @@ The v2.0 folder structure exists; most of it is still a placeholder. Know which 
 | `app/` | **Built.** The demo OpsAgent project — its own `uv` project, with tests |
 | `lab/` | **Built.** Practice exercises mirroring `app/`'s capabilities — its own `uv` project, no tests |
 | `website/` | Own npm project. Astro builds and deploys, but the **content is still v1.0** |
-| `client/`, `deploy/`, `docs/` | Placeholders. See the phase noted in each README |
+| `client/` | **Built.** `streamlit/` (`uv`) and `web/` (npm), both for `app/api.py` |
+| `deploy/`, `docs/` | Placeholders. See the phase noted in each README |
 
-Each project folder owns its environment. `app/`, `lab/` and (later) `client/streamlit/` are
+Each project folder owns its environment. `app/`, `lab/` and `client/streamlit/` are
 separate `uv` projects; `website/` and `client/web/` are separate npm projects. They share
 nothing — install in whichever one you're editing.
 
@@ -49,7 +50,6 @@ nothing — install in whichever one you're editing.
 - Optional providers are extras: `uv sync --extra anthropic`, or `--all-extras` for the lot.
 - Run the API with the **FastAPI CLI**, not `uvicorn` directly:
   `uv run fastapi dev api.py` while developing, `uv run fastapi run api.py` to serve.
-  (`app/api.py` is Phase 4 and not built yet — this is the convention it must follow.)
 - Node + npm for the site, from `website/` — `cd website && npm install`, `npm run build`.
   It has its own lockfile and shares nothing with the repo root, which has no npm project.
 
@@ -58,7 +58,8 @@ nothing — install in whichever one you're editing.
 - Match the style already in the file you're editing.
 - Comments explain *why*, not *what*.
 - Configuration is four variables — `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL`, `LLM_BASE_URL`.
-  Resist adding a fifth; see [app/config.py](app/config.py).
+  Resist adding a fifth; see [app/config.py](app/config.py). `ALLOWED_ORIGINS` belongs to the HTTP
+  API and not to the model.
 - **Fail loud, naming the fix.** An unknown provider prints the supported list, a missing
   variable is named alongside what it wants, a missing package prints the `uv sync` command.
 - **Never hardcode a default model name.** Provider catalogues churn and a stale default rots
@@ -73,6 +74,9 @@ nothing — install in whichever one you're editing.
   every provider variable, so a key in your own `.env` cannot change a result.
 - A provider whose package isn't installed skips with the `uv sync --extra` that enables it.
   Green on base dependencies and on `--all-extras` are both valid.
+
+- The clients have their own tests: `uv run pytest` in `client/streamlit/`, `npm test` in
+  `client/web/`.
 
 ## Docs
 
@@ -110,6 +114,8 @@ confirmed against the installed packages:
 - Importing a provider namespace **succeeds without its package installed** — core registers a
   lazy stub that only raises when a class is read off it. Any availability check must reach the
   class, not the module.
+- MCP tools need the **`mcp`** package, which core lists only under its `all` extra. Never name a
+  module `mcp.py` in a flat project: it hides that package and every connection fails.
 - The `agent-framework` meta-package resolves to `agent-framework-core[all]` and pulls every
   integration Microsoft ships. `app/` depends on core plus named providers instead.
 

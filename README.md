@@ -28,7 +28,7 @@ The site linked above still serves the v1.0 content until the v2.0 rebuild lands
 | [app/](app/) | The demo OpsAgent project — own `uv` project | **Built** |
 | [website/](website/) | Teaching content and presentation — own npm project | v1.0 content, rebuild pending |
 | [lab/](lab/) | Participant practice exercises — own `uv` project | **Built** |
-| [client/](client/) | Agent usage surfaces: Streamlit and Vite + React | Not yet built |
+| [client/](client/) | Two clients for the same API: Streamlit and Vite + React | **Built** |
 | [deploy/](deploy/) | Render, Docker and Azure hosting | Not yet built |
 | [docs/](docs/) | Facilitator materials | Not yet built |
 
@@ -52,6 +52,18 @@ supported provider and what each one requires:
 ```bash
 cd app && uv run python -m providers
 ```
+
+Use it from a browser, with the API in one terminal and a client in another:
+
+```bash
+cd app && uv run fastapi dev api.py
+```
+
+```bash
+cd client/web && npm install && npm run dev
+```
+
+There is a [Streamlit client](client/streamlit/) too.
 
 Run the site:
 
