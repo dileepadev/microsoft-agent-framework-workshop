@@ -1,0 +1,6 @@
+# Only what the image needs. In particular, never .env.
+*
+!*.py
+!pyproject.toml
+!uv.lock
+!README.md
