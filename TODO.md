@@ -199,8 +199,8 @@ Participants pick a host, same as they pick a provider.
 
 ## Phase 8 — Release
 
-- [ ] Fill in the `## [2.0]` section of `CHANGELOG.md`.
-- [ ] Update issue [#1](https://github.com/dileepadev/microsoft-agent-framework-workshop/issues/1) with the final scope.
+- [x] Fill in the `## [2.0]` section of `CHANGELOG.md`.
+- [x] Update issue [#1](https://github.com/dileepadev/microsoft-agent-framework-workshop/issues/1) with the final scope.
 - [x] Correct the v1.0 changelog entry, which claims "two deployed frontends" where the repo has four and none deployed.
 - [x] Commit the community standards files.
 - [x] Set an initial version in each module manifest (`app/`, `lab/`, `client/streamlit/`, `client/web/`, `website/`) per [VERSIONING.md](VERSIONING.md).
@@ -215,7 +215,7 @@ Participants pick a host, same as they pick a provider.
 - [ ] Work through one `lab/` exercise start to finish against a clean environment, using only the written instructions.
 - [ ] Live smoke against at least two real providers — same prompt, same tools, both answer. *(Ollama only so far; needs a key for a second one.)*
 - [x] MCP module returns real Microsoft Learn results.
-- [ ] `uv run fastapi dev api.py` from `app/` with both clients holding a multi-turn conversation. (`app/` is a flat uv application project, so modules import as `config`, `providers`, `agent` — not `app.config`.)
+- [ ] `uv run fastapi dev api.py` from `app/` with both clients holding a multi-turn conversation. *(React held one. Streamlit answered a single question.)*
 - [ ] Deploy to one host from a clean clone using only the written guide. *(Needs an account on a host. The image and both Azure folders were run locally.)*
 - [x] `npm run build` clean in `website/`, every sidebar link resolving.
 - [ ] Read the deck aloud against its own timer to confirm 60 minutes holds. *(The time budgets add up to 60.)*

@@ -1,8 +1,15 @@
 name: Deploy Docs to GitHub Pages
 
-# The live site changes with the v2.0 release. Until the release pull request
-# adds the push trigger back, a merge to main must not publish anything.
 on:
+  push:
+    branches: [main]
+    # The site shows code from app/ and deploy/, so a change there needs a build too.
+    paths:
+      - "website/**"
+      - "client/web/**"
+      - "app/**"
+      - "deploy/**"
+      - ".github/workflows/docs.yml"
   workflow_dispatch:
 
 permissions:
