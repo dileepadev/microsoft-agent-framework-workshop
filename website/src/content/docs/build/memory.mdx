@@ -1,0 +1,43 @@
+---
+title: 5. Memory
+description: Continue a conversation in a new process.
+---
+
+import Source from "../../../components/Source.astro";
+
+Run these one after the other:
+
+```bash
+uv run python -m agent "My name is Sam, and our API is returning 429s."
+```
+
+```bash
+uv run python -m agent "What is my name, and what was my problem?"
+```
+
+The second command is a new process. It knows only what the first one saved in `app/.sessions/`.
+Open that folder and look: they are ordinary JSON files.
+
+## How it works
+
+The command line always uses the same session id. It loads the session if there is one, and creates
+it if not:
+
+<Source file="app/memory.py" name="resume_session" />
+
+A web server does the same with the id that each client sends. You use that in
+[step 7](../api-and-clients/).
+
+## Start again
+
+Delete the folder to forget everything:
+
+```bash
+rm -r .sessions
+```
+
+On Windows, use `Remove-Item -Recurse .sessions`.
+
+## Check
+
+The second command knew the name and the problem. After you delete the folder, it does not.

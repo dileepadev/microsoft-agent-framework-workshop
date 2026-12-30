@@ -1,0 +1,72 @@
+---
+title: 6. Workflow and Harness
+description: Run the triage workflow, then give the Harness an open task.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+## The workflow
+
+Save this as `try_workflow.py` in the `app` folder:
+
+```python title="app/try_workflow.py"
+import asyncio
+
+from workflow import build_triage_workflow, classify_severity
+
+
+async def main():
+    question = "The checkout API is down in production"
+    print("Severity:", classify_severity(question))
+    events = await build_triage_workflow().run(question)
+    print(events.get_outputs()[0])
+
+
+asyncio.run(main())
+```
+
+```bash
+uv run python try_workflow.py
+```
+
+The severity is always `CRITICAL`, because plain Python decides it. Only the advice comes from the
+model.
+
+## The Harness
+
+Save this as `try_harness.py`:
+
+```python title="app/try_harness.py"
+import asyncio
+
+from harness import create_ops_harness
+
+
+async def main():
+    async with create_ops_harness() as agent:
+        session = agent.create_session()
+        result = await agent.run(
+            "Plan the deployment of a Container App: get the checklist, find what it "
+            "leaves out, and write a final list.",
+            session=session,
+        )
+        print(result.text)
+
+
+asyncio.run(main())
+```
+
+```bash
+uv run python try_harness.py
+```
+
+It takes longer, because it plans first and makes several model calls. If you are short of time or
+quota, read [the page about it](../../learn/harness/) and go on.
+
+<Aside type="note">
+  This is the hardest step for a small local model. Use a hosted one if the result is confused.
+</Aside>
+
+## Check
+
+The workflow printed `CRITICAL` and some advice. Delete both files when you finish.

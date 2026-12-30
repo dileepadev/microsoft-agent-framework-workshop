@@ -1,0 +1,38 @@
+---
+title: 2. First agent
+description: Ask OpsAgent a question.
+---
+
+import Source from "../../../components/Source.astro";
+
+From the `app` folder:
+
+```bash
+uv run python -m agent "What should I check before deploying a Container App?"
+```
+
+The first line names your provider and model. Then the answer appears a few words at a time.
+
+## What happened
+
+1. `config.py` read your `.env`.
+2. `providers.py` created a client for the model you chose.
+3. `agent.py` added instructions, tools and memory to it.
+4. The model asked for the deployment checklist, the framework ran that function, and the model wrote
+   the answer.
+
+The instructions are ordinary text:
+
+<Source file="app/agent.py" name="OPSAGENT_INSTRUCTIONS" />
+
+## Try it
+
+Change the instructions in `app/agent.py`. For example, add "Answer in three bullet points." Run the
+same question again and compare.
+
+## Check
+
+You have an answer that lists steps such as checking the container image and the ingress settings.
+
+If you see an error instead, read its last lines. A missing setting is named there, with what to put
+in it. More help is in [Troubleshooting](../../deploy/troubleshooting/#on-your-machine).

@@ -1,0 +1,30 @@
+---
+title: 8. Deploy
+description: Put the agent online.
+---
+
+import { LinkCard } from "@astrojs/starlight/components";
+
+The last swap is the host. Again, the agent does not change.
+
+If you have no preference, use FastAPI Cloud. It has the fewest steps, and it runs the `app` folder
+as it is.
+
+<LinkCard title="FastAPI Cloud" href="../../deploy/fastapi-cloud/" description="Two commands and three settings." />
+<LinkCard title="Render" href="../../deploy/render/" description="A free web service, from a file in the repository." />
+<LinkCard title="Azure" href="../../deploy/azure/" description="Container Apps or Functions, with your Azure subscription." />
+<LinkCard title="Foundry Hosted Agents" href="../../deploy/foundry/" description="Microsoft runs the agent for you." />
+
+Then [deploy a client](../../deploy/client/) and point it at your agent.
+
+## Check
+
+`https://<your-address>/health` names your provider and model, and your client gets an answer from
+it.
+
+## You are done
+
+You built one agent, then changed its model, its surface and its host. The next time a provider
+closes, you edit a settings file.
+
+[Practice on your own →](../practice/)

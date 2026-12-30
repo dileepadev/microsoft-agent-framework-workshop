@@ -1,0 +1,100 @@
+---
+title: 1. Set up
+description: Get the code and connect it to a model.
+---
+
+import { Aside, Steps, TabItem, Tabs } from "@astrojs/starlight/components";
+
+## Get the code
+
+```bash
+git clone https://github.com/dileepadev/microsoft-agent-framework-workshop.git
+cd microsoft-agent-framework-workshop/app
+uv sync
+```
+
+`uv sync` creates a separate environment for this folder and installs the exact versions we tested.
+
+## Connect a model
+
+Create your settings file:
+
+<Tabs syncKey="os">
+<TabItem label="macOS and Linux">
+
+```bash
+cp .env.example .env
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Copy-Item .env.example .env
+```
+
+</TabItem>
+</Tabs>
+
+Then choose one:
+
+<Tabs syncKey="model">
+<TabItem label="Gemini (free key)">
+
+<Steps>
+
+1. Create a key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
+
+2. Open `.env` and fill in the first block:
+
+   ```ini
+   LLM_PROVIDER=google
+   LLM_API_KEY=your-key
+   LLM_MODEL=gemini-flash-latest
+   ```
+
+</Steps>
+
+On the free tier, Google uses what you send to improve its products. Do not send private data.
+
+</TabItem>
+<TabItem label="Ollama (no key)">
+
+<Steps>
+
+1. Install [Ollama](https://ollama.com/download).
+
+2. Download a model that can use tools. It is about 2 GB:
+
+   ```bash
+   ollama pull llama3.2
+   ```
+
+3. Open `.env`, remove the Gemini lines, and add:
+
+   ```ini
+   LLM_PROVIDER=ollama
+   LLM_MODEL=llama3.2
+   ```
+
+</Steps>
+
+Without a graphics card, each answer can take a minute or more.
+
+</TabItem>
+</Tabs>
+
+Something else? See [Model providers](../../stack/providers/).
+
+<Aside type="caution">
+  Never commit `.env`. Git ignores it in this project. If a key ever becomes public, delete it at the
+  provider straight away.
+</Aside>
+
+## Check
+
+```bash
+uv run python -m providers
+```
+
+You should see a list of providers and the settings each one needs. This does not call a model yet.
