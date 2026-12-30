@@ -1,0 +1,18 @@
+[project]
+name = "opsagent-streamlit"
+version = "1.0.0"
+description = "Streamlit client for OpsAgent."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+# No agent-framework here. This client knows one URL and nothing about models.
+dependencies = ["httpx>=0.28.0", "streamlit>=1.50.0"]
+
+[dependency-groups]
+dev = ["pytest>=8.3.0"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

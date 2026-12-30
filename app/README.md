@@ -22,6 +22,7 @@ Swapping the model is a change to `.env`. No code moves.
 | [memory.py](memory.py) | Sessions, history and user memory |
 | [workflow.py](workflow.py) | The triage workflow |
 | [harness.py](harness.py) | OpsAgent as a Harness agent |
+| [api.py](api.py) | The HTTP API that both clients use |
 | [tests/](tests/) | Runs offline, with sockets blocked |
 
 ## Setup
@@ -148,6 +149,42 @@ Swapping in Redis, Cosmos or Mem0 means changing the two factories in
 > `FileHistoryProvider`, `FileSessionStore` and the Harness file store are all
 > marked **experimental** by the framework and warn on construction. They work,
 > but the API may change. Pass `storage_dir=None` for in-memory instead.
+
+## HTTP API
+
+```bash
+uv run fastapi dev api.py     # while developing
+uv run fastapi run api.py     # to serve
+```
+
+Open <http://localhost:8000/docs> to try it from the browser.
+
+| Route | What it does |
+| --- | --- |
+| `GET /health` | Names the provider and model, never the key |
+| `POST /chat` | One turn, answered in one piece |
+| `POST /chat/stream` | One turn, as server-sent events |
+| `POST /triage` | Runs the triage workflow |
+
+```bash
+curl -N localhost:8000/chat/stream \
+  -H "Content-Type: application/json" \
+  -d '{"message": "What should I check before deploying a Container App?"}'
+```
+
+The stream starts with a `session` event, continues with `tool` and `delta`, and ends with exactly
+one `done` or `error`. Send the `session_id` back to continue the conversation.
+
+If Microsoft Learn cannot be reached when the server starts, the agent runs without documentation
+search and `/health` reports `"docs_search": false`.
+
+`ALLOWED_ORIGINS` lists the browser addresses that may call the API. It is not a model setting. The
+default is the Vite dev server.
+
+> [!IMPORTANT]
+> There is no sign-in. Anyone who can reach the API can spend your model quota, and anyone who has
+> a session id can continue that conversation. Set a spending limit at your provider before you
+> deploy, and add authentication before real users arrive.
 
 ## Adding a provider
 

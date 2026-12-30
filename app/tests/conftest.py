@@ -25,6 +25,7 @@ LEAKY_VARS = (
     API_KEY_VAR,
     MODEL_VAR,
     BASE_URL_VAR,
+    "ALLOWED_ORIGINS",
     # Provider SDKs read their own variables too, and several will happily
     # succeed on those alone — masking a factory that passed nothing.
     "GEMINI_API_KEY",

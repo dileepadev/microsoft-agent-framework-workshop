@@ -1,6 +1,6 @@
 [project]
 name = "opsagent"
-version = "0.1.0"
+version = "1.0.0"
 description = "OpsAgent — the demo agent for the Microsoft Agent Framework workshop."
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
@@ -23,6 +23,8 @@ dependencies = [
     # `all` extra, so nothing else here would install it. Same range as core's.
     "mcp>=1.24.0,<2",
     "python-dotenv>=1.1.0",
+    # The HTTP surface. [standard] brings uvicorn and the `fastapi` command.
+    "fastapi[standard]>=0.115.0",
 ]
 
 # Providers that carry heavy or cloud-specific SDKs. Install only what you use:
@@ -39,6 +41,10 @@ dev = ["pytest>=8.3.0", "pytest-asyncio>=1.0.0"]
 [tool.uv]
 # An application, not a library — uv manages the venv but installs nothing.
 package = false
+
+[tool.fastapi]
+# Lets `fastapi dev`, `fastapi run` and `fastapi deploy` find the app.
+entrypoint = "api:app"
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
