@@ -1,0 +1,78 @@
+---
+title: Troubleshooting
+description: Common errors and how to fix them.
+---
+
+## On your machine
+
+### `LLM_PROVIDER is not set`
+
+There is no `.env` in the `app` folder, or it is empty. Copy `.env.example` to `.env` and fill in one
+block.
+
+### `is missing required configuration`
+
+The message lists the settings to add. If you did add them, check that there is no `#` at the start
+of the line.
+
+### `needs the ... package, which is not installed`
+
+Some providers are optional. Run the `uv sync --extra ...` command in the message.
+
+### Error 401 or 403
+
+The key is wrong or belongs to another provider. Create a new one, and check for spaces around it.
+
+### Error 404 with a model name
+
+The provider removed or renamed the model. Look up a current name on its site and change
+`LLM_MODEL`.
+
+### Error 429
+
+You reached a limit. Wait a minute, or [change the provider](../../build/swap-the-model/).
+
+### The answer never uses a tool
+
+Small local models often do this. Name the tool in your question, or use a larger model.
+
+### Ollama is very slow
+
+The first answer also loads the model into memory. Without a graphics card, a minute or more is
+normal. Try a smaller model.
+
+## In the browser
+
+### The page says it cannot reach the API
+
+1. Open `/health` on the API's address in a new tab. If it does not open, the API is not running.
+2. Check the address the page uses.
+3. Check that `ALLOWED_ORIGINS` on the API contains the page's address, with no slash at the end.
+4. A page on `https` cannot call an API on `http`, except on `localhost`.
+
+### The page shows an answer, but the agent forgot the conversation
+
+The server restarted and lost its files. See
+[Sessions and memory](../../learn/memory/#after-a-restart).
+
+## On a host
+
+### The deployment fails when the app starts
+
+Look at the host's log. If it says `LLM_PROVIDER is not set`, add the settings on the host. It does
+not have your `.env`.
+
+### `/health` works, but questions fail
+
+`/health` does not call the model, so a wrong key appears only when you ask something. The reason is
+in the host's log. The page shows a general message on purpose, so that it does not reveal details
+to visitors.
+
+### `docs_search` is `false`
+
+The agent could not reach Microsoft Learn when it started. It still works, without documentation
+search. Restart it to try again.
+
+### The first request takes a minute
+
+A free service was asleep. Open `/health` before you need it.

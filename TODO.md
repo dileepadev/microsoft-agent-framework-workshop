@@ -47,10 +47,7 @@ which are plain files with no environment of their own.
 > Anyone returning from v1.0 will expect the old layout.
 <!-- -->
 > [!Note]
-> The folder structure now exists. `app/` and `lab/` are built; `website/` holds
-> the Astro project and its v1.0 content, moved out of the repo root; `client/`,
-> `deploy/` and `docs/` are placeholders carrying a README that names the phase
-> which fills them.
+> Everything below is built. What is still open is in [Verification](#verification).
 
 | Folder | Purpose | Environment |
 | --- | --- | --- |
@@ -97,7 +94,7 @@ Participants choose whatever they have a key for, or run fully local.
 - [x] Add an `openai-compatible` catch-all using `OpenAIChatClient(base_url=...)`, which reaches OpenRouter, Groq, Cerebras, Together, Fireworks, DeepSeek, xAI, LM Studio, vLLM and anything else OpenAI-shaped.
 - [x] Note which packages still need `--pre`: Gemini, Ollama, Anthropic, Bedrock and Foundry Local are beta; `agent-framework-openai` and `agent-framework-foundry` are GA. In practice `--pre` is not needed — a version specifier that names the prerelease (`>=1.0.0b260813`) permits it under PEP 440.
 - [x] Default the demo to Google AI Studio, with Ollama as the offline fallback for unreliable conference wifi.
-- [ ] Write `website` guidance on free tiers now that GitHub Models is gone: Google AI Studio, Groq, Cerebras, OpenRouter, Mistral, and the fully local runtimes. *(drafted in `app/README.md`; still to be written up on the site in Phase 6)*
+- [x] Write `website` guidance on free tiers now that GitHub Models is gone: Google AI Studio, Groq, Cerebras, OpenRouter, Mistral, and the fully local runtimes.
 - [x] Do not hardcode default model names for providers whose catalogues churn — a stale name produces a confusing 404 months later. Every provider requires an explicit `LLM_MODEL`, enforced by a test.
 
 > [!Important]
@@ -124,7 +121,7 @@ Participants choose whatever they have a key for, or run fully local.
 - [x] `tools.py`: operational `@tool` functions (service health, deployment checklist, error diagnosis).
 - [x] `tests/test_providers.py`: every provider resolves a client without network access. A fixture blocks `socket.connect` so this is enforced rather than assumed. `foundry-local` is the one exception — `FoundryLocalClient` starts the Foundry runtime inside its constructor, so only its class resolution is covered.
 - [x] Pin dependencies. Do not ship an unpinned `requirements.txt` alongside a pinned `pyproject.toml` as v1.0 did. `uv.lock` is the pin; there is no `requirements.txt`.
-- [ ] Live smoke against a real key — everything so far is verified offline.
+- [ ] Live smoke against a real key. *(A local Ollama model was used; no hosted provider yet.)*
 
 ## Phase 2 — Capabilities
 
@@ -167,58 +164,58 @@ The exercises participants work through afterwards, mirroring the capabilities i
 
 ## Phase 4 — Client surfaces
 
-- [ ] `app/api.py`: FastAPI with streaming and multi-turn session handling. Depend on `fastapi[standard]` and run it with the FastAPI CLI (`uv run fastapi dev api.py`), not `uvicorn` directly.
-- [ ] `client/streamlit/`: own `uv` project.
-- [ ] `client/web/`: Vite + React, own npm project, deployable as static files.
-- [ ] Both clients configured by a single API base URL so either can point at local or deployed.
+- [x] `app/api.py`: FastAPI with streaming and multi-turn session handling. Depend on `fastapi[standard]` and run it with the FastAPI CLI (`uv run fastapi dev api.py`), not `uvicorn` directly.
+- [x] `client/streamlit/`: own `uv` project.
+- [x] `client/web/`: Vite + React, own npm project, deployable as static files.
+- [x] Both clients configured by a single API base URL so either can point at local or deployed.
 
 ## Phase 5 — Deployment
 
 Participants pick a host, same as they pick a provider.
 
-- [ ] `deploy/render.yaml` and a Dockerfile.
-- [ ] Guides for Render, FastAPI Cloud, Azure Container Apps, Azure Functions, and Foundry Hosted Agents (now GA, via `azd ai agent init → run → provision → deploy`).
-- [ ] Client deployment to GitHub Pages and Vercel.
-- [ ] GitHub Actions workflows for the site and at least one agent host.
-- [ ] Document environment variables per host, and never commit a `.env`.
+- [x] `deploy/render.yaml` and a Dockerfile.
+- [x] Guides for Render, FastAPI Cloud, Azure Container Apps, Azure Functions, and Foundry Hosted Agents (via `azd provision` and `azd deploy`).
+- [x] Client deployment to GitHub Pages and Vercel.
+- [x] GitHub Actions workflows for the site and at least one agent host.
+- [x] Document environment variables per host, and never commit a `.env`.
 
 ## Phase 6 — Website
 
-- [ ] Rebuild on **Astro Starlight** with Tailwind v4, replacing v1.0's hand-rolled Astro and legacy Tailwind v3 integration.
-- [ ] Sidebar sections: Learn, Build, Stack, Deploy, Presentation.
-- [ ] Write content as MDX content collections.
-- [ ] Keep the v1.0 theme, branding and QR assets.
-- [ ] Add a Mermaid component for architecture diagrams.
+- [x] Rebuild on **Astro Starlight** with Tailwind v4, replacing v1.0's hand-rolled Astro and legacy Tailwind v3 integration.
+- [x] Sidebar sections: Learn, Build, Stack, Deploy, Presentation.
+- [x] Write content as MDX content collections.
+- [x] Keep the v1.0 theme, branding and QR assets.
+- [x] Add a Mermaid component for architecture diagrams.
 
 ## Phase 7 — Deck and facilitator docs
 
-- [ ] Rebuild the deck as standalone `website/public/slides/index.html` with external CSS and JS, replacing v1.0's 3,810-line `presentation.astro` monolith.
-- [ ] Include progress bar, slide counter, overview mode, presenter notes and a **timer** — the timer matters for holding 60 minutes.
-- [ ] Derive the slide counter from the DOM. v1.0 hardcoded `1 / 17` against 22 actual slides.
-- [ ] Open on the GitHub Models retirement, then the four pillars.
-- [ ] Add a "what's new" slide: Go SDK in public preview, Foundry Hosted Agents GA, and Foundry retiring its own Workflows on 1 December 2026 in favour of Agent Framework.
-- [ ] Write `docs/`: run-of-show, session brief, prerequisites checklist, facilitator prep, free-tier notes.
-- [ ] In the run-of-show, decide the drop order in advance. Covering the full arc in 60 minutes is tight even when narrating pre-built code, and if a block overruns it is deployment — the payoff in the session title — that gets squeezed. Agent Harness is the cheapest cut, reducible to a single slide.
+- [x] Rebuild the deck as standalone `website/public/slides/index.html` with external CSS and JS, replacing v1.0's 3,810-line `presentation.astro` monolith.
+- [x] Include progress bar, slide counter, overview mode, presenter notes and a **timer** — the timer matters for holding 60 minutes.
+- [x] Derive the slide counter from the DOM. v1.0 hardcoded `1 / 17` against 22 actual slides.
+- [x] Open on the GitHub Models retirement, then the four pillars.
+- [x] Add a "what's new" slide: Go SDK in public preview, Foundry Hosted Agents GA, and Foundry retiring its own Workflows on 1 December 2026 in favour of Agent Framework.
+- [x] Write `docs/`: run-of-show, session brief, prerequisites checklist, facilitator prep, free-tier notes.
+- [x] In the run-of-show, decide the drop order in advance. Covering the full arc in 60 minutes is tight even when narrating pre-built code, and if a block overruns it is deployment — the payoff in the session title — that gets squeezed. Agent Harness is the cheapest cut, reducible to a single slide.
 
 ## Phase 8 — Release
 
 - [ ] Fill in the `## [2.0]` section of `CHANGELOG.md`.
 - [ ] Update issue [#1](https://github.com/dileepadev/microsoft-agent-framework-workshop/issues/1) with the final scope.
-- [ ] Correct the v1.0 changelog entry, which claims "two deployed frontends" where the repo has four and none deployed.
-- [ ] Commit the community standards files.
-- [ ] Set an initial version in each module manifest (`app/`, `lab/`, `client/streamlit/`, `client/web/`, `website/`) per [VERSIONING.md](VERSIONING.md).
+- [x] Correct the v1.0 changelog entry, which claims "two deployed frontends" where the repo has four and none deployed.
+- [x] Commit the community standards files.
+- [x] Set an initial version in each module manifest (`app/`, `lab/`, `client/streamlit/`, `client/web/`, `website/`) per [VERSIONING.md](VERSIONING.md).
 - [ ] Tag the repository release `v2.0` — two-part at repo scope, three-part inside modules.
 
 ---
 
 ## Verification
 
-- [ ] `uv sync` succeeds independently in `lab/`, `app/` and `client/streamlit/`. *(`app/` and `lab/` done, both bare and `--all-extras`; `client/streamlit/` is Phase 4.)*
-- [x] `pytest` green in `app/` — 99 passing with `--all-extras`; 91 passing and 8 skipped on base dependencies, each skip naming the `uv sync --extra` that would enable it.
+- [x] `uv sync` succeeds independently in `lab/`, `app/` and `client/streamlit/`. CI repeats it.
+- [x] `pytest` green in `app/` — with `--all-extras` and on base dependencies. CI runs both.
 - [ ] Work through one `lab/` exercise start to finish against a clean environment, using only the written instructions.
-- [ ] Live smoke against at least two real providers — same prompt, same tools, both answer.
-- [ ] MCP module returns real Microsoft Learn results.
+- [ ] Live smoke against at least two real providers — same prompt, same tools, both answer. *(Ollama only so far; needs a key for a second one.)*
+- [x] MCP module returns real Microsoft Learn results.
 - [ ] `uv run fastapi dev api.py` from `app/` with both clients holding a multi-turn conversation. (`app/` is a flat uv application project, so modules import as `config`, `providers`, `agent` — not `app.config`.)
-- [ ] Deploy to one host from a clean clone using only the written guide.
-- [ ] `npm run build` clean in `website/`, every sidebar link resolving.
-- [ ] Read the deck against its own timer to confirm 60 minutes holds.
+- [ ] Deploy to one host from a clean clone using only the written guide. *(Needs an account on a host. The image and both Azure folders were run locally.)*
+- [x] `npm run build` clean in `website/`, every sidebar link resolving.
+- [ ] Read the deck aloud against its own timer to confirm 60 minutes holds. *(The time budgets add up to 60.)*

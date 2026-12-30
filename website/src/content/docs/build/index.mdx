@@ -1,0 +1,32 @@
+---
+title: Build OpsAgent
+description: Eight steps from an empty terminal to a deployed agent.
+---
+
+import { LinkCard, Steps } from "@astrojs/starlight/components";
+
+You run the finished project one part at a time, and read the code that makes each part work. Each
+step ends with a check, so you know it worked before you go on.
+
+<Steps>
+
+1. [Set up](setup/): get the code and a model.
+2. [First agent](first-agent/): ask a question.
+3. [Swap the model](swap-the-model/): change provider without changing code.
+4. [Tools and docs](tools-and-docs/): let the agent act and look things up.
+5. [Memory](memory/): continue a conversation after a restart.
+6. [Workflow and Harness](workflow-and-harness/): fixed steps, and open tasks.
+7. [API and clients](api-and-clients/): use it from a browser.
+8. [Deploy](deploy/): put it online.
+
+</Steps>
+
+## Before you start
+
+- Basic Python, and a terminal
+- [Git](https://git-scm.com/) and [uv](https://docs.astral.sh/uv/getting-started/installation/),
+  which also installs Python for you
+- A Google account for a free model key, or enough memory to run a small model locally
+- [Node.js](https://nodejs.org/) 22 or newer, only for the React page in step 7
+
+<LinkCard title="Start with step 1" href="setup/" description="Get the code and a model." />

@@ -1,0 +1,57 @@
+---
+title: Microsoft Agent Framework Workshop
+description: One agent core. Swap the model, swap the surface, swap the host.
+template: splash
+hero:
+  tagline: One agent core. Swap the model, swap the surface, swap the host.
+  image:
+    file: ../../assets/logo.svg
+    alt: ""
+  actions:
+    - text: Start learning
+      link: learn/
+      icon: right-arrow
+    - text: Build it
+      link: build/
+      icon: rocket
+      variant: secondary
+    - text: Open the slides
+      link: slides/
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+On 30 July 2026 GitHub Models was retired. The first edition of this workshop used it for
+everything, so from that day it could not run at all.
+
+This edition starts from that lesson. You build **OpsAgent**, an assistant for operations work, and
+nothing in it depends on one company. The model, the user interface and the host can each change
+without touching the agent.
+
+<CardGrid>
+  <Card title="Swap the model" icon="random">
+    Nine providers, from Gemini to a model on your own laptop. Changing one is an edit to `.env`.
+  </Card>
+  <Card title="Swap the surface" icon="laptop">
+    A command line, an HTTP API, a Streamlit page and a React page. All use the same agent.
+  </Card>
+  <Card title="Swap the host" icon="rocket">
+    Files and steps for FastAPI Cloud, Render, Azure Container Apps, Azure Functions and Foundry.
+  </Card>
+  <Card title="Free to try" icon="heart">
+    Use a free Gemini key, or run a local model with no key and no internet.
+  </Card>
+</CardGrid>
+
+## Where to go
+
+<CardGrid>
+  <LinkCard title="Learn" href="learn/" description="The ideas, in short pages. No setup needed." />
+  <LinkCard title="Build" href="build/" description="Eight steps, from an empty terminal to a deployed agent." />
+  <LinkCard title="Stack" href="stack/" description="How the parts fit, and which models are free." />
+  <LinkCard title="Deploy" href="deploy/" description="Choose a host, then put your agent online." />
+</CardGrid>
+
+You need basic Python. You do not need an Azure account or any experience with AI agents.

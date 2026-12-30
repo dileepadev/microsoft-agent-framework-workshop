@@ -1,0 +1,373 @@
+/* =============================================================================
+   Microsoft Agent Framework Workshop — slide deck
+   Fixed 1280x720 stage, scaled to fit the window. Everything is laid out
+   against those exact pixels, so what you see is what the projector gets.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  --bg: #08080c;
+  --stage: #0c0c11;
+  --panel: #15151d;
+  --panel-2: #101017;
+  --line: #2c2d3b;
+  --ink: #f3f4f6;
+  --muted: #a9acba;
+  --dim: #80839a;
+  --accent: #818cf8;
+  --accent-dim: #4f46e5;
+  --warn: #f3bd6d;
+  --err: #f28b8b;
+  --blue: #93c5fd;
+  --purple: #c4b5fd;
+
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Code", Menlo, monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow: hidden;
+}
+
+/* --- Stage ---------------------------------------------------------------- */
+
+#stage {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 1280px; height: 720px;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  transform-origin: center center;
+}
+
+.slide {
+  position: absolute; inset: 0;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px 76px;
+  background: var(--stage);
+  border-radius: 6px;
+}
+.slide.current { display: flex; animation: fade .18s ease-out; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+
+/* --- Typography ----------------------------------------------------------- */
+
+.kicker {
+  font-size: 15px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 18px; font-weight: 600;
+}
+h1 { font-size: 62px; line-height: 1.06; letter-spacing: -.025em; font-weight: 750; }
+h2 { font-size: 42px; line-height: 1.14; letter-spacing: -.02em; font-weight: 700;
+     margin-bottom: 26px; }
+h3 { font-size: 22px; font-weight: 650; margin-bottom: 10px; }
+p  { font-size: 22px; line-height: 1.55; color: var(--muted); max-width: 62ch; }
+p + p { margin-top: 16px; }
+p.big { font-size: 28px; color: var(--ink); }
+strong { color: var(--ink); font-weight: 650; }
+em { color: var(--accent); font-style: normal; }
+
+ul, ol { margin-left: 26px; }
+li { font-size: 22px; line-height: 1.5; color: var(--muted); margin-bottom: 14px; }
+li strong { color: var(--ink); }
+li::marker { color: var(--accent-dim); }
+
+a { color: var(--accent); }
+
+.lead {
+  font-size: 34px; line-height: 1.35; color: var(--ink);
+  font-weight: 600; max-width: 24ch; letter-spacing: -.01em;
+}
+
+.small { font-size: 17px; color: var(--dim); }
+.center { align-items: center; text-align: center; }
+.center p, .center .lead { max-width: 30ch; }
+
+/* --- Title & section dividers --------------------------------------------- */
+
+.title { background: radial-gradient(900px 520px at 18% -10%, #1e1b4b, var(--stage)); }
+.title h1 { max-width: 20ch; }
+.title .meta { margin-top: 34px; font-size: 19px; color: var(--muted); }
+.title .meta b { color: var(--ink); }
+
+/* --- Speaker ------------------------------------------------------------- */
+
+.speaker { display: flex; align-items: center; gap: 18px; }
+.speaker-avatar {
+  flex: none; border-radius: 50%; object-fit: cover;
+  border: 1.5px solid var(--line); background: var(--panel);
+}
+.speaker-name { color: var(--ink); font-weight: 650; }
+.speaker-role { color: var(--muted); font-size: 15px; margin-top: 2px; }
+
+.speaker-avatar { width: 64px; height: 64px; }
+
+.divider {
+  background: linear-gradient(120deg, #1e1b4b, var(--stage) 65%);
+  justify-content: center;
+}
+.divider h1 { font-size: 72px; max-width: 16ch; }
+.divider .step-no {
+  font-size: 110px; font-weight: 800; color: var(--accent);
+  opacity: .18; line-height: 1; margin-bottom: 8px;
+}
+
+/* --- The "one idea" slide -------------------------------------------------- */
+
+.oneidea { background: radial-gradient(800px 500px at 50% 40%, #26236b, var(--stage)); }
+.oneidea .lead {
+  font-size: 54px; max-width: 20ch; text-align: center;
+  border-left: 0; line-height: 1.2;
+}
+.oneidea .lead em { color: var(--accent); }
+
+/* --- Layout helpers -------------------------------------------------------- */
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grow { flex: 1; }
+.mt { margin-top: 24px; }
+.mt-s { margin-top: 14px; }
+.mb-s { margin-bottom: 14px; }
+
+.card {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 12px; padding: 20px 22px;
+}
+.card h3 { color: var(--ink); }
+.card p, .card li { font-size: 18px; margin-bottom: 8px; }
+.card.good { border-color: var(--accent-dim); }
+.card.bad  { border-color: #6d3b3b; }
+.card .tag {
+  display: inline-block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 999px; margin-bottom: 12px; font-weight: 650;
+}
+.card.good .tag { background: rgba(129, 140, 248, .15); color: var(--accent); }
+.card.bad  .tag { background: rgba(242, 139, 139, .13); color: var(--err); }
+
+/* --- Code ------------------------------------------------------------------ */
+
+pre {
+  background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: 10px; padding: 20px 22px; overflow: hidden;
+  font-family: var(--mono); font-size: 18px; line-height: 1.62;
+  color: #d8dae6;
+}
+pre.sm { font-size: 16px; line-height: 1.55; }
+code { font-family: var(--mono); font-size: .92em; color: var(--accent); }
+p code, li code { background: var(--panel-2); padding: 1px 6px; border-radius: 4px; }
+
+/* Syntax accents — hand-applied, no highlighter library needed */
+.c  { color: var(--dim); font-style: italic; }   /* comment  */
+.k  { color: var(--purple); }                    /* keyword  */
+.s  { color: #86efac; }                    /* string   */
+.f  { color: var(--blue); }                      /* function */
+.n  { color: var(--warn); }                      /* number/decorator */
+.hl { background: rgba(129, 140, 248, .12); border-left: 3px solid var(--accent);
+      margin-left: -22px; padding-left: 19px; display: block; }
+.fade { opacity: .38; }
+
+/* --- Flow diagrams --------------------------------------------------------- */
+
+.flow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.node {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 9px;
+  padding: 11px 16px; font-size: 17px; color: var(--ink); white-space: nowrap;
+}
+.node.accent { border-color: var(--accent-dim); color: var(--accent); }
+.node.warn   { border-color: var(--warn); color: var(--warn); }
+.arrow { color: var(--dim); font-size: 19px; }
+
+/* --- Tables ---------------------------------------------------------------- */
+
+table { width: 100%; border-collapse: collapse; font-size: 18px; }
+th {
+  text-align: left; padding: 11px 14px; color: var(--dim);
+  font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
+  border-bottom: 1px solid var(--line); font-weight: 650;
+}
+td { padding: 12px 14px; border-bottom: 1px solid rgba(44, 45, 59, .55); color: var(--muted); }
+td:first-child { color: var(--ink); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+.tick { color: var(--accent); } .cross { color: var(--err); }
+
+/* --- QR code ------------------------------------------------------------- */
+
+/* A QR code needs a white quiet zone and real contrast to scan from the back
+   of a room, so it deliberately ignores the deck's dark palette. */
+.qr {
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; border-radius: 12px; padding: 14px;
+  align-self: center; width: min(260px, 100%);
+}
+.qr svg,
+.qr img { width: 100%; height: auto; display: block; shape-rendering: crispEdges; }
+
+/* --- Callouts -------------------------------------------------------------- */
+
+.callout {
+  border-left: 4px solid var(--accent); background: rgba(129, 140, 248, .07);
+  padding: 16px 20px; border-radius: 0 10px 10px 0;
+}
+.callout.warn { border-color: var(--warn); background: rgba(243, 189, 109, .07); }
+.callout.err  { border-color: var(--err);  background: rgba(242, 139, 139, .07); }
+.callout p { font-size: 20px; color: var(--ink); }
+
+/* --- Chrome: progress, counter, notes, timer -------------------------------- */
+
+#progress {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: var(--accent); width: 0%; transition: width .2s ease; z-index: 40;
+}
+#counter {
+  position: fixed; bottom: 14px; right: 18px; z-index: 40;
+  font-family: var(--mono); font-size: 13px; color: var(--dim);
+}
+#timer {
+  position: fixed; bottom: 14px; left: 18px; z-index: 40;
+  font-family: var(--mono); font-size: 13px; color: var(--dim);
+}
+#timer.over { color: var(--err); }
+#timer.hidden, #notes.hidden, #help.hidden, #overview.hidden, #watermark.hidden { display: none; }
+
+/* Faint per-deck watermark, top-right. Hidden on the title and closing slides
+   (see slides.js) since both already carry the deck name in the heading. */
+#watermark {
+  position: fixed; top: 16px; right: 18px; z-index: 40;
+  font-family: var(--mono); font-size: 12px; letter-spacing: .01em;
+  color: var(--dim); opacity: .55; pointer-events: none;
+}
+
+#notes {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+  max-height: 34vh; overflow-y: auto;
+  background: #08080c; border-top: 2px solid var(--accent-dim);
+  padding: 16px 26px 20px;
+  font-size: 15px; line-height: 1.6; color: #c4c7d6;
+}
+#notes h4 {
+  font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 8px;
+}
+#notes ul { margin-left: 20px; }
+#notes li { font-size: 15px; margin-bottom: 5px; color: #c4c7d6; }
+#notes b { color: #fff; }
+.notes { display: none; }
+
+#overview {
+  position: fixed; inset: 0; z-index: 50; background: rgba(8, 8, 12, .97);
+  overflow-y: auto; padding: 34px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px;
+  align-content: start;
+}
+.thumb {
+  border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
+  padding: 12px 14px; cursor: pointer; min-height: 88px;
+}
+.thumb:hover, .thumb.current { border-color: var(--accent); }
+.thumb .n { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+.thumb .t { font-size: 13px; color: var(--ink); margin-top: 5px; line-height: 1.35; }
+
+#help {
+  position: fixed; inset: 0; z-index: 60; background: rgba(8, 8, 12, .96);
+  display: grid; place-items: center;
+}
+#help div { background: var(--panel); border: 1px solid var(--line);
+            border-radius: 14px; padding: 30px 38px; }
+#help table { font-size: 16px; width: auto; }
+#help td { border: 0; padding: 6px 18px 6px 0; }
+#help kbd {
+  font-family: var(--mono); font-size: 14px; background: var(--panel-2);
+  border: 1px solid var(--line); border-radius: 5px; padding: 2px 8px; color: var(--accent);
+}
+
+/* --- Agenda ----------------------------------------------------------------- */
+
+.agenda { display: grid; gap: 9px; }
+.ag-row {
+  display: grid; grid-template-columns: 96px 1fr 28px;
+  align-items: center; gap: 18px;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; padding: 12px 18px;
+  font-family: inherit; text-align: left; cursor: pointer;
+  transition: border-color .13s ease, background .13s ease;
+}
+.ag-row:hover, .ag-row:focus-visible { border-color: var(--accent); background: var(--panel-2); }
+.ag-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ag-time {
+  font-family: var(--mono); font-size: 15px; color: var(--accent);
+  letter-spacing: .04em; font-weight: 700;
+}
+.ag-what { display: block; }
+.ag-what b { display: block; font-size: 20px; color: var(--ink); font-weight: 650; }
+.ag-what span { display: block; font-size: 15px; color: var(--muted); margin-top: 2px; }
+.ag-go { font-size: 19px; color: var(--dim); text-align: right; }
+.ag-row:hover .ag-go, .ag-row:focus-visible .ag-go { color: var(--accent); }
+
+/* The block you're currently in, when you jump back to the agenda mid-talk. */
+.ag-row.here { border-color: var(--accent-dim); }
+.ag-row.here .ag-time::after { content: " ●"; font-size: 10px; vertical-align: middle; }
+
+/* --- Chrome: on-screen navigation ------------------------------------------- */
+
+/* Sits above the counter, bottom-right. Faint at rest so it never competes with
+   the slide; wakes on mouse movement and fades again after a few seconds. */
+#controls {
+  position: fixed; bottom: 34px; right: 18px; z-index: 42;
+  display: flex; align-items: center; gap: 6px;
+  opacity: 0; transition: opacity .25s ease; pointer-events: none;
+}
+#controls.awake { opacity: .5; pointer-events: auto; }
+#controls.awake:hover, #controls:focus-within { opacity: 1; pointer-events: auto; }
+
+.ctrl {
+  display: grid; place-items: center;
+  min-width: 30px; height: 30px; padding: 0 9px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 7px;
+  color: var(--muted); font-family: var(--mono); font-size: 14px; line-height: 1;
+  cursor: pointer; transition: border-color .13s ease, color .13s ease;
+}
+.ctrl:hover { border-color: var(--accent); color: var(--accent); }
+.ctrl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ctrl[disabled] { opacity: .3; cursor: default; }
+.ctrl[disabled]:hover { border-color: var(--line); color: var(--muted); }
+
+#seclabel {
+  font-family: var(--mono); font-size: 12px; color: var(--dim);
+  margin-right: 6px; white-space: nowrap;
+}
+
+/* Divider positions marked on the progress bar, so you can see how much of the
+   current block is left rather than only how much of the whole deck. */
+#ticks { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 41; pointer-events: none; }
+#ticks i { position: absolute; top: 0; width: 1px; height: 3px; background: var(--bg); opacity: .85; }
+
+/* --- Print / PDF export ----------------------------------------------------- */
+
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  html, body { overflow: visible; background: #fff; height: auto; }
+  #stage { position: static; width: auto; height: auto; transform: none; }
+  #progress, #counter, #timer, #notes, #overview, #help,
+  #controls, #ticks, #watermark { display: none !important; }
+  .slide {
+    position: relative; inset: auto; display: flex !important;
+    width: 1280px; height: 720px; break-after: page; border-radius: 0;
+    animation: none;
+  }
+}
+
+/* --- Demo slides ----------------------------------------------------------- */
+
+.demo { background: linear-gradient(120deg, #1a1530, var(--stage) 60%); }
+.demo .kicker { color: var(--warn); }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide.current { animation: none; }
+}

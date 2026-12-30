@@ -1,0 +1,42 @@
+---
+title: Workflows
+description: Use a workflow when you already know the steps.
+---
+
+import Mermaid from "../../../components/Mermaid.astro";
+import Source from "../../../components/Source.astro";
+
+An agent decides what to do next. Often you already know. A **workflow** is a set of steps in an
+order you choose, and only some of them need a model.
+
+OpsAgent has one for incoming problems:
+
+<Mermaid
+  label="A question goes to triage_input, which adds a severity in plain Python. OpsTriage, an agent, writes the answer. capture_output returns it in plain Python."
+  chart={`flowchart LR
+  Q[Question] --> A[triage_input<br/>plain Python]
+  A --> B[OpsTriage<br/>model]
+  B --> C[capture_output<br/>plain Python]
+  C --> R[Answer]`}
+/>
+
+The first step decides how serious the problem is. It looks for words, and does not ask the model:
+
+<Source file="app/workflow.py" name="classify_severity" />
+
+It costs nothing, gives the same result every time, and is easy to test. It is also simple: a
+question that says "not down" still counts as critical.
+
+## Building it
+
+Each step is an executor. The builder connects them.
+
+<Source file="app/workflow.py" name="build_triage_workflow" />
+
+## Agent or workflow
+
+| Use an agent when | Use a workflow when |
+| --- | --- |
+| Requests take many forms | The steps are known |
+| It should choose its own tools | The order matters |
+| Some variation is fine | You must be able to repeat and test it |

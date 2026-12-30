@@ -1,0 +1,76 @@
+---
+title: Azure
+description: Run the agent on Azure Container Apps or Azure Functions.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Source from "../../../components/Source.astro";
+
+You need an Azure subscription and the
+[Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli). Sign in with `az login`.
+
+<Aside type="caution" title="This can cost money">
+  Both options create resources in your subscription. Delete the group when you finish:
+  `az group delete --name opsagent-rg`.
+</Aside>
+
+## Container Apps
+
+Container Apps builds `app/Dockerfile` and runs it. Start from the project's main folder.
+
+```bash
+az group create --name opsagent-rg --location eastus
+```
+
+```bash
+az containerapp up --name opsagent --resource-group opsagent-rg --source app --ingress external --target-port 8000 --env-vars LLM_PROVIDER=google LLM_MODEL=gemini-flash-latest
+```
+
+The app cannot start without a key. Store the key as a secret, then connect it:
+
+```bash
+az containerapp secret set --name opsagent --resource-group opsagent-rg --secrets llm-api-key=<your-key>
+```
+
+```bash
+az containerapp update --name opsagent --resource-group opsagent-rg --max-replicas 1 --set-env-vars LLM_API_KEY=secretref:llm-api-key
+```
+
+There is one copy at most, because each copy would keep its own conversations.
+
+## Functions
+
+You also need
+[Azure Functions Core Tools](https://learn.microsoft.com/azure/azure-functions/functions-run-local).
+
+Functions can serve the API as it is. This is the whole connection:
+
+<Source file="deploy/azure-functions/function_app.py" />
+
+Put the agent and this file together in one folder:
+
+```bash
+python deploy/build.py azure-functions
+```
+
+Create the function app. The storage name must be unique across all of Azure, with only lowercase
+letters and numbers:
+
+```bash
+az group create --name opsagent-rg --location eastus
+az storage account create --name <storage-name> --resource-group opsagent-rg --location eastus --sku Standard_LRS --allow-blob-public-access false
+az functionapp create --resource-group opsagent-rg --name <app-name> --storage-account <storage-name> --flexconsumption-location eastus --runtime python --runtime-version 3.13
+az functionapp config appsettings set --resource-group opsagent-rg --name <app-name> --settings LLM_PROVIDER=google LLM_MODEL=gemini-flash-latest LLM_API_KEY=<your-key>
+```
+
+Then publish:
+
+```bash
+cd deploy/build/azure-functions
+func azure functionapp publish <app-name>
+```
+
+Answers arrive all at once here, not word by word. The Functions adapter collects the whole response
+before it sends it.
+
+**Next:** [Deploy the client](../client/)

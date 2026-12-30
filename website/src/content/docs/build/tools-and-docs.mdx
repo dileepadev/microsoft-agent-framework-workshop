@@ -1,0 +1,60 @@
+---
+title: 4. Tools and docs
+description: See the agent call a function and search Microsoft Learn.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Source from "../../../components/Source.astro";
+
+## Use a tool
+
+```bash
+uv run python -m agent "Our API returns 429 from Cosmos DB. What do we do?"
+```
+
+The advice about backoff and the `Retry-After` header comes from `diagnose_error` in `app/tools.py`,
+not from the model.
+
+Now ask about a service:
+
+```bash
+uv run python -m agent "Is App Service healthy in West Europe?"
+```
+
+The agent should tell you that this data is simulated. The tool says so, and the instructions tell
+the agent to pass it on.
+
+## Search the documentation
+
+```bash
+uv run python -m agent "Search Microsoft Learn: how do I set a health probe on Azure Container Apps?"
+```
+
+The agent calls the Microsoft Learn server, reads the results, and answers from them.
+
+<Source file="app/learn_mcp.py" name="create_learn_mcp" />
+
+<Aside type="note">
+  Small local models sometimes skip a tool or call the wrong one. Naming the tool in your question
+  helps. So does a larger model.
+</Aside>
+
+## Try it
+
+Write a tool. Add this to `app/tools.py`, above `OPSAGENT_TOOLS`:
+
+```python
+@tool(approval_mode="never_require")
+def get_on_call_engineer(
+    team: Annotated[str, Field(description="The team name, e.g. 'platform'.")],
+) -> str:
+    """Return who is on call for a team."""
+    return f"[simulated] {team}: Alex, until 18:00 UTC."
+```
+
+Add `get_on_call_engineer` to the `OPSAGENT_TOOLS` list, and ask who is on call for the platform
+team.
+
+## Check
+
+The answer names Alex. The model could not have known that without your tool.

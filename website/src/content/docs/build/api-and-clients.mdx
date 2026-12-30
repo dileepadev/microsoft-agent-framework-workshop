@@ -1,0 +1,88 @@
+---
+title: 7. API and clients
+description: Put an HTTP API in front of the agent, and use it from a browser.
+---
+
+import { Aside, TabItem, Tabs } from "@astrojs/starlight/components";
+
+A command line works for one person. An API lets anything use the agent.
+
+## Start the API
+
+From the `app` folder:
+
+```bash
+uv run fastapi dev api.py
+```
+
+Open [localhost:8000/health](http://localhost:8000/health). It names your provider and model.
+
+| Route | What it does |
+| --- | --- |
+| `GET /health` | Names the provider and the model |
+| `POST /chat` | Answers in one piece |
+| `POST /chat/stream` | Sends the answer as it is written |
+| `POST /triage` | Runs the workflow |
+
+`agent.py` did not change. `api.py` is one more way to reach it. You can try every route at
+[localhost:8000/docs](http://localhost:8000/docs).
+
+## Start a client
+
+Leave the API running and open a second terminal in the project's main folder. Choose one:
+
+<Tabs syncKey="client">
+<TabItem label="Streamlit (Python)">
+
+```bash
+cd client/streamlit
+uv sync
+uv run streamlit run streamlit_app.py
+```
+
+Open [localhost:8501](http://localhost:8501).
+
+</TabItem>
+<TabItem label="React">
+
+```bash
+cd client/web
+npm install
+npm run dev
+```
+
+Open [localhost:5173](http://localhost:5173).
+
+</TabItem>
+</Tabs>
+
+Ask a question that needs a tool, and the page shows which tool was used. Then ask a follow-up. The
+page sends the session id back, so the agent remembers.
+
+## What the stream looks like
+
+Both clients read server-sent events, which are lines of text:
+
+```text
+event: session
+data: {"session_id": "0b5c..."}
+
+event: tool
+data: {"name": "diagnose_error"}
+
+event: delta
+data: {"text": "Error 429 means"}
+
+event: done
+data: {}
+```
+
+<Aside type="caution" title="There is no sign-in">
+  Anyone who can reach this API can use your model quota. That is fine on your own machine. Read
+  [Before you deploy](../../deploy/#before-you-deploy) before you put it online.
+</Aside>
+
+## Check
+
+You have used one agent from a terminal and from a browser. Try the other client too. It talks to the
+same API.

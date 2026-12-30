@@ -134,6 +134,29 @@ jobs:
 
       - run: npm run build
 
+  website:
+    name: website and slides
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - run: npm ci
+
+      - run: npm run check
+
+      # Also fails when a link inside the site leads nowhere.
+      - run: npm run build
+
   # Nothing is deployed here. This starts the agent the way each host does, and
   # asks if it is healthy. Neither check calls a model, so the key is made up.
   hosting:

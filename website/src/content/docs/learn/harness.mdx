@@ -1,0 +1,42 @@
+---
+title: The Harness
+description: An agent that plans, keeps a to-do list and works through a longer task.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Source from "../../../components/Source.astro";
+
+A basic agent answers a question. Some work is longer: read the checklist, compare it with the
+documentation, find what is missing, write it up.
+
+The **Harness** is an agent with the parts for that kind of work already attached:
+
+- **Planning and to-dos.** It writes a list and keeps it up to date.
+- **Context compaction.** It shortens old messages when the conversation gets too long for the model.
+- **File memory.** It saves notes and reads them back later.
+- **Tool approval.** It can ask before a tool runs, and remember your answer.
+- **Observability.** You can trace what it did.
+
+It is still a normal agent. Sessions and tools work the same way.
+
+<Source file="app/harness.py" name="create_ops_harness" />
+
+Two settings there are deliberate:
+
+- **File memory has a fixed folder.** Without it, the Harness writes to the folder you happened to
+  start it from.
+- **Web search is off.** The framework turns it on where the provider supports it, so the same code
+  would behave differently on Gemini and on a local model.
+
+<Aside type="caution" title="It costs more">
+  Planning takes extra model calls. A small local model may also struggle to keep a plan. Start with
+  a basic agent, and use the Harness when the task needs it.
+</Aside>
+
+## Which one to use
+
+| You know | Use |
+| --- | --- |
+| The question, not the answer | A basic [agent](../agents/) |
+| Every step | A [workflow](../workflows/) |
+| The goal, not the steps | The Harness |

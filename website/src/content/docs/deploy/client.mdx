@@ -1,0 +1,56 @@
+---
+title: The client
+description: Put the React page on Vercel or GitHub Pages, and connect it to your agent.
+---
+
+import { Steps, TabItem, Tabs } from "@astrojs/starlight/components";
+
+Deploy the agent first. The client needs its address.
+
+<Tabs syncKey="client-host">
+<TabItem label="Vercel">
+
+<Steps>
+
+1. Import your fork at [vercel.com/new](https://vercel.com/new).
+2. Set **Root Directory** to `client/web`.
+3. Add the environment variable `VITE_API_BASE_URL` with your agent's address.
+4. Deploy.
+
+</Steps>
+
+</TabItem>
+<TabItem label="GitHub Pages">
+
+<Steps>
+
+1. In your fork, open **Settings > Pages** and choose **GitHub Actions** as the source.
+2. Open **Settings > Secrets and variables > Actions > Variables** and add `VITE_API_BASE_URL` with
+   your agent's address.
+3. Open **Actions > Deploy Docs to GitHub Pages** and choose **Run workflow**.
+4. Your client is at `https://<your-user>.github.io/microsoft-agent-framework-workshop/demo/`.
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+## Let the page call your agent
+
+Browsers block a page from calling another site unless that site allows it. On the agent's host, set
+`ALLOWED_ORIGINS` to the client's address:
+
+```ini
+ALLOWED_ORIGINS=https://your-client.vercel.app
+```
+
+- No slash at the end, and no path. For GitHub Pages, use `https://<your-user>.github.io`.
+- Separate several addresses with commas.
+- Restart or deploy the agent again.
+
+`VITE_API_BASE_URL` becomes part of the public page. Never put a key in it.
+
+## Streamlit
+
+Any host that runs Python can run the Streamlit page. Set `API_BASE_URL` to your agent's address. It
+does not need `ALLOWED_ORIGINS`, because the calls come from its server and not from the browser.

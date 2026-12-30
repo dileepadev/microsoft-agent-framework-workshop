@@ -1,14 +1,15 @@
-# docs — facilitator materials
+# docs — for the person presenting
 
-> [!NOTE]
-> Placeholder. Written in Phase 7 — see [TODO.md](../TODO.md).
+Participants do not need this folder. Their material is on the
+[workshop site](https://dileepadev.github.io/microsoft-agent-framework-workshop/).
 
-`docs/` changes meaning in v2.0. In v1.0 it held the ten workshop module guides;
-those are participant-facing teaching content and now live in
-[website/src/content/docs/](../website/src/content/docs/).
+| File | Use it |
+| --- | --- |
+| [session-brief.md](session-brief.md) | To describe the session to an organiser |
+| [prerequisites-checklist.md](prerequisites-checklist.md) | To tell participants what to prepare |
+| [facilitator-prep.md](facilitator-prep.md) | The week before, the day before, and the hour before |
+| [run-of-show.md](run-of-show.md) | During the session: times, demos, and what to cut |
+| [free-tier-notes.md](free-tier-notes.md) | To plan for limits in a full room |
 
-What lands here instead is everything a facilitator needs to run the 60 minutes:
-run-of-show, session brief, prerequisites checklist, facilitator prep and
-free-tier notes.
-
-Plain files, no environment of its own.
+The slides are in [website/public/slides/](../website/public/slides/). They open at `/slides/` on the
+site, or by opening `index.html` directly.

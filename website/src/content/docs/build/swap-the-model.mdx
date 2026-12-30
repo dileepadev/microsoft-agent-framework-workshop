@@ -1,0 +1,53 @@
+---
+title: 3. Swap the model
+description: Change the provider in .env, and nothing else.
+---
+
+import Source from "../../../components/Source.astro";
+
+This is the most important step in the workshop.
+
+## Change two or three lines
+
+Open `.env` and replace your provider block with another one. For example, a free model on Groq:
+
+```ini
+LLM_PROVIDER=openai-compatible
+LLM_API_KEY=your-groq-key
+LLM_MODEL=openai/gpt-oss-120b
+LLM_BASE_URL=https://api.groq.com/openai/v1
+```
+
+Run the same question as before:
+
+```bash
+uv run python -m agent "What should I check before deploying a Container App?"
+```
+
+The first line shows the new provider. You did not open a Python file.
+
+## How it works
+
+The project has one list of providers. Each entry says which client to use and which settings it
+needs. This function is the only place that creates one:
+
+<Source file="app/providers.py" name="create_chat_client" />
+
+If a setting is missing, the program stops before calling anything and names it:
+
+```text
+Provider 'openai-compatible' (Any OpenAI-compatible endpoint) is missing required configuration.
+
+Set the following in app/.env:
+  LLM_BASE_URL  the provider's OpenAI-compatible base URL
+```
+
+## Why there is no default model
+
+Every provider needs an explicit `LLM_MODEL`. Model names expire. If the code had a default, it would
+one day stop working with an error that nobody recognises.
+
+## Check
+
+The same question works with two different providers. If you have only one key, use Ollama as the
+second.

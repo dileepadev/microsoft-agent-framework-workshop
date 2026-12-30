@@ -1,0 +1,56 @@
+---
+title: Agents
+description: What an agent is, and how OpsAgent is put together.
+---
+
+import Mermaid from "../../../components/Mermaid.astro";
+import Source from "../../../components/Source.astro";
+
+A language model does one thing: you give it text, and it gives you text back. It cannot look
+something up, and it does not remember your last message.
+
+An **agent** is a model plus the code around it. That code sends the instructions, offers tools,
+runs the tools the model asks for, and keeps the conversation.
+
+<Mermaid
+  label="A question goes to the model. If the model asks for a tool, the framework runs it and sends the result back to the model. When no tool is needed, the model answers."
+  chart={`flowchart LR
+  Q[Question] --> M{Model}
+  M -->|needs a tool| T[Framework runs the tool]
+  T -->|result| M
+  M -->|ready| R[Answer]`}
+/>
+
+The model never runs a tool itself. It asks, and the framework decides whether and how to run it.
+
+## The four parts
+
+| Part | In OpsAgent |
+| --- | --- |
+| **Client** | The connection to a model, chosen by `.env` |
+| **Instructions** | Who the agent is and how it should behave |
+| **Tools** | Python functions and the Microsoft Learn server |
+| **Context providers** | The conversation so far, and facts about the user |
+
+## How it looks in code
+
+This is the function that builds OpsAgent. Notice what is missing: there is no company name, no key
+and no model name.
+
+<Source file="app/agent.py" name="create_ops_agent" />
+
+`create_chat_client()` returns whichever model you configured. Everything after it is the same for
+every provider.
+
+## Why there is an `async with`
+
+You use the agent like this:
+
+```python
+async with create_ops_agent() as agent:
+    result = await agent.run("Is Azure App Service healthy?")
+    print(result.text)
+```
+
+The agent may open a connection to a tool server. `async with` makes sure the connection is closed
+at the end.

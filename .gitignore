@@ -28,6 +28,8 @@ __pycache__/
 # Distribution / packaging
 .Python
 build/
+# The Build section of the website is content, not output
+!website/src/content/docs/build/
 develop-eggs/
 dist/
 downloads/

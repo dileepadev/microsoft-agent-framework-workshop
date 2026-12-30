@@ -24,9 +24,9 @@ from urllib.parse import unquote, urldefrag
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".git", ".venv", "node_modules"}
-# Links that are correct where the text ends up, not where the file is: site
-# pages use site addresses, and the template is pasted into pull requests.
-SKIP_FILES = (".github/PULL_REQUEST_TEMPLATE.md", "website/src/content/")
+# Its links are correct where the text ends up, in a pull request. The pages of the
+# site are .mdx, and `npm run build` in website/ checks those.
+SKIP_FILES = (".github/PULL_REQUEST_TEMPLATE.md",)
 # Example addresses, and pages that need a sign-in or refuse automated requests.
 SKIP_EXTERNAL = (
     "https://github.com/<",

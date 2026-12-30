@@ -1,0 +1,75 @@
+---
+title: Foundry Hosted Agents
+description: Let Microsoft Foundry run the agent and keep its conversations.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Source from "../../../components/Source.astro";
+
+The other hosts run your web server. [Foundry](https://learn.microsoft.com/azure/foundry/) runs your
+*agent*. It keeps the conversations, gives the agent its own identity, and provides the model.
+
+It uses the Responses protocol instead of our API, so the Streamlit and React clients do not work
+with it. This file connects the protocol to the same OpsAgent:
+
+<Source file="deploy/foundry-hosted-agent/src/opsagent/main.py" />
+
+`with_memory=False` is there because Foundry already keeps the conversation.
+
+## Try it without Azure
+
+The host server runs on your machine with any model. Assemble the folder, then install its packages
+into a new environment:
+
+```bash
+python deploy/build.py foundry-hosted-agent
+cd deploy/build/foundry-hosted-agent/src/opsagent
+uv venv --python 3.13
+uv pip install -r requirements.txt
+```
+
+Set the model for this terminal, and start it:
+
+```bash
+export LLM_PROVIDER=ollama LLM_MODEL=llama3.2
+uv run --no-project python main.py
+```
+
+In another terminal:
+
+```bash
+curl localhost:8088/responses -H "Content-Type: application/json" -d '{"input": "Diagnose error 429 on Cosmos DB"}'
+```
+
+## Deploy
+
+You need the
+[Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+and the Foundry Project Manager role.
+
+<Aside type="caution" title="This costs money">
+  It creates a Foundry project and a model deployment. Check that your region has quota for the model
+  in `azure.yaml`. Remove everything with `azd down`.
+</Aside>
+
+```bash
+azd ext install azure.ai.agents
+azd auth login
+```
+
+From the project's main folder:
+
+```bash
+python deploy/build.py foundry-hosted-agent
+cd deploy/build/foundry-hosted-agent
+azd provision
+azd deploy
+```
+
+To test it on your machine with the Foundry model first, run `azd ai agent run`, and in another
+terminal `azd ai agent invoke --local "Hello"`.
+
+## Different package versions
+
+Foundry's hosting package is a release candidate. It needs a newer Agent Framework than `app/` uses,
+so this folder installs its own versions. The agent's code is the same.

@@ -19,18 +19,19 @@ integration carry over; everything else is rebuilt. Losing a provider overnight 
 config change, not a rewrite — which is exactly what the framework is for, and now the lesson of
 the session.
 
-The site linked above still serves the v1.0 content until the v2.0 rebuild lands.
+The site linked above still serves the v1.0 content until the v2.0 release. To read the new one
+now, run it from [website/](website/).
 
 ## Repository structure
 
 | Folder | Purpose | Status |
 | --- | --- | --- |
 | [app/](app/) | The demo OpsAgent project — own `uv` project | **Built** |
-| [website/](website/) | Teaching content and presentation — own npm project | v1.0 content, rebuild pending |
+| [website/](website/) | The workshop site and the slides — own npm project | **Built** |
 | [lab/](lab/) | Participant practice exercises — own `uv` project | **Built** |
 | [client/](client/) | Two clients for the same API: Streamlit and Vite + React | **Built** |
 | [deploy/](deploy/) | Hosting on FastAPI Cloud, Render and Azure | Built, not deployed |
-| [docs/](docs/) | Facilitator materials | Not yet built |
+| [docs/](docs/) | Notes for the person presenting | **Built** |
 
 Each project folder carries its own isolated environment, so one broken install cannot take down
 the rest of the workshop.
@@ -65,7 +66,7 @@ cd client/web && npm install && npm run dev
 
 There is a [Streamlit client](client/streamlit/) too.
 
-Run the site:
+Run the site and the slides:
 
 ```bash
 cd website

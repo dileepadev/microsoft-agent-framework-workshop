@@ -1,0 +1,41 @@
+---
+title: Practice on your own
+description: Seven small exercises with solutions.
+---
+
+The [`lab/`](https://github.com/dileepadev/microsoft-agent-framework-workshop/tree/main/lab) folder
+has seven exercises, one for each part of OpsAgent. Each has a short brief, an `exercise.py` with
+parts for you to fill in, and a `solution.py`.
+
+It is a separate project, so nothing you do there can break `app/`.
+
+```bash
+cd lab
+uv sync
+cp .env.example .env
+```
+
+Copy the four `LLM_*` values from `app/.env`. Then start:
+
+```bash
+uv run python -m exercises.first_agent.exercise "What can you do?"
+```
+
+| # | Exercise | You write |
+| --- | --- | --- |
+| 1 | `first_agent` | The smallest agent |
+| 2 | `tools` | A tool that estimates a monthly cost |
+| 3 | `mcp` | A connection to Microsoft Learn |
+| 4 | `sessions` | A conversation that survives a restart |
+| 5 | `memory` | A provider that counts questions |
+| 6 | `workflow` | Three steps that sort support messages |
+| 7 | `harness` | An agent that plans |
+
+Stuck? Replace `exercise` with `solution` in the command to run the finished version.
+
+## After that
+
+- Replace a simulated tool in `app/tools.py` with a real one.
+- Move conversations from files to a database.
+- Add sign-in to the API.
+- Read the [Agent Framework documentation](https://learn.microsoft.com/agent-framework/).
