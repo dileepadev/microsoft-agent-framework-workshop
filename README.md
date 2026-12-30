@@ -8,19 +8,14 @@ Microsoft Agent Framework — and teaches one idea:
 - Live workshop site: <https://dileepadev.github.io/microsoft-agent-framework-workshop/>
 - Plan and progress: [TODO.md](TODO.md)
 
-## Status: v2.0 in progress
+## Why v2.0
 
 **GitHub Models was retired on 30 July 2026.** The playground, model catalog and inference API
-are gone for everyone. The entire v1.0 lab ran against `https://models.github.ai/inference`, so
-that edition cannot be run at all today.
+are gone for everyone. The first edition of this workshop used it for everything, so v1.0 cannot
+be run any more.
 
-v2.0 is a **new workshop**, not an upgrade. The OpsAgent scenario and the Microsoft Learn MCP
-integration carry over; everything else is rebuilt. Losing a provider overnight should be a
-config change, not a rewrite — which is exactly what the framework is for, and now the lesson of
-the session.
-
-The site linked above still serves the v1.0 content until the v2.0 release. To read the new one
-now, run it from [website/](website/).
+v2.0 is a new workshop. Losing a provider overnight should be a config change, not a rewrite, and
+that is now the lesson of the session. See the [changelog](CHANGELOG.md) for what changed.
 
 ## Repository structure
 
