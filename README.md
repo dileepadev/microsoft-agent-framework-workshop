@@ -77,8 +77,8 @@ Supported: Google AI Studio, OpenAI, Azure OpenAI, Anthropic, Ollama, Microsoft 
 Local, Amazon Bedrock, and an `openai-compatible` catch-all that reaches OpenRouter, Groq,
 Cerebras, Together, Fireworks, DeepSeek, xAI, LM Studio and vLLM.
 
-Free tiers worth knowing about now that GitHub Models is gone: Google AI Studio, Groq, Cerebras,
-OpenRouter and Mistral. Ollama and Foundry Local need no key at all.
+Free tiers worth knowing about now that GitHub Models is gone: Google AI Studio, Groq and
+OpenRouter (checked on 30 December 2026). Ollama and Foundry Local need no key at all.
 
 See [app/README.md](app/README.md) for the full detail.
 

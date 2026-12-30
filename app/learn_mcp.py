@@ -6,6 +6,10 @@ and needs no key, so it works identically for every participant no matter which
 model provider they picked — which is the same lesson as `providers.py`, applied
 to tools instead of models.
 
+This file is not called `mcp.py` on purpose. Agent Framework does `from mcp
+import ...` to reach the MCP SDK, and in a flat project like this one a local
+`mcp.py` wins that import, so every connection would fail.
+
 The tool connects lazily. Constructing it opens nothing; the agent establishes
 the session on first use, which is why an agent holding MCP tools should be used
 as an async context manager so the connection is closed again:

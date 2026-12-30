@@ -18,7 +18,7 @@ data.
   be used as an **async context manager** (`async with ... as agent:`) so the
   connection gets closed again.
 
-See [`app/mcp.py`](../../../app/mcp.py) for the version this exercise mirrors.
+See [`app/learn_mcp.py`](../../../app/learn_mcp.py) for the version this exercise mirrors.
 
 ## TODOs
 

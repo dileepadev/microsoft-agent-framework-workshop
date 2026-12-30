@@ -66,7 +66,7 @@ which are plain files with no environment of their own.
 │   ├── providers.py        # chat-client factory  ← the star of the workshop
 │   ├── agent.py            # OpsAgent
 │   ├── tools.py            # @tool functions
-│   ├── mcp.py              # Microsoft Learn MCP   (carried over from v1.0)
+│   ├── learn_mcp.py        # Microsoft Learn MCP   (carried over from v1.0)
 │   ├── memory.py           # sessions + context providers
 │   ├── workflow.py         # triage workflow
 │   ├── harness.py          # Agent Harness

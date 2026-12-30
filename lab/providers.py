@@ -153,7 +153,7 @@ PROVIDERS: dict[str, ProviderSpec] = {
             build=_build_gemini,
             requires={
                 API_KEY_VAR: "a Google AI Studio API key from aistudio.google.com/apikey",
-                MODEL_VAR: "a Gemini model id, e.g. gemini-2.5-flash",
+                MODEL_VAR: "a Gemini model id, e.g. gemini-flash-latest",
             },
             notes="The workshop default — generous free tier, no card required.",
         ),
@@ -213,7 +213,7 @@ PROVIDERS: dict[str, ProviderSpec] = {
             build=_build_anthropic,
             requires={
                 API_KEY_VAR: "an Anthropic API key from console.anthropic.com",
-                MODEL_VAR: "a Claude model id, e.g. claude-sonnet-4-5",
+                MODEL_VAR: "a Claude model id, e.g. claude-sonnet-5-6",
             },
             optional={BASE_URL_VAR: "an Anthropic-compatible endpoint, e.g. a Foundry deployment"},
         ),
@@ -267,7 +267,7 @@ PROVIDERS: dict[str, ProviderSpec] = {
             package="agent-framework-bedrock",
             extra="bedrock",
             build=_build_bedrock,
-            requires={MODEL_VAR: "a Bedrock model id, e.g. anthropic.claude-sonnet-4-5-20250929-v1:0"},
+            requires={MODEL_VAR: "a Bedrock model id, e.g. global.anthropic.claude-sonnet-5-6"},
             notes=(
                 "Credentials and region come from the AWS chain (BEDROCK_REGION, "
                 f"AWS_*), not from {API_KEY_VAR}."
