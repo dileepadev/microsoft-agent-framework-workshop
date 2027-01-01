@@ -153,7 +153,7 @@ def create_app(
     # Allowed origins are needed now, before `lifespan` reads the settings.
     load_env()
 
-    app = FastAPI(title="OpsAgent", version="1.0.0", lifespan=lifespan)
+    app = FastAPI(title="OpsAgent", version="1.0.1", lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=allowed_origins(),
