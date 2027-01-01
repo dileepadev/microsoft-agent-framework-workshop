@@ -13,6 +13,18 @@ Changes are organized into the following categories:
 
 - Changes for the next release are available in development branches.
 
+## [v2.1] - 2027-01-01
+
+Security updates for the locked Python packages. The workshop, the slides and the steps are the same as in v2.0.
+
+### Changed - v2.1
+
+- `app/` 1.0.1 and `lab/` 1.0.1: update aiohttp to 3.14.5, certifi to 2026.11.20, multidict to 7.3.0, pyasn1 to 0.6.5, PyJWT to 2.15.1 and urllib3 to 2.8.1. `lab/` also gets opentelemetry-api 1.46.2. The old versions had known security advisories.
+
+### Fixed - v2.1
+
+- The checklist links in the pull request template open from a pull request.
+
 ## [v2.0] - 2026-12-31
 
 A new workshop, not an upgrade. GitHub Models was retired on 30 July 2026, and v1.0 depended on it
@@ -76,6 +88,7 @@ chat interfaces and an Azure Functions hosting sample to run locally.
 <!-- e.g., -->
 <!-- Unreleased -->
 <!-- v2.0.0 -->
+<!-- v2.1 -->
 <!-- v2.0 -->
 <!-- v1.0 -->
 <!-- v0.0.1 -->
@@ -83,3 +96,4 @@ chat interfaces and an Azure Functions hosting sample to run locally.
 [Unreleased]: https://github.com/dileepadev/microsoft-agent-framework-workshop/branches
 [v1.0]: https://github.com/dileepadev/microsoft-agent-framework-workshop/releases/tag/v1.0
 [v2.0]: https://github.com/dileepadev/microsoft-agent-framework-workshop/releases/tag/v2.0
+[v2.1]: https://github.com/dileepadev/microsoft-agent-framework-workshop/releases/tag/v2.1
