@@ -204,7 +204,7 @@ Participants pick a host, same as they pick a provider.
 - [x] Correct the v1.0 changelog entry, which claims "two deployed frontends" where the repo has four and none deployed.
 - [x] Commit the community standards files.
 - [x] Set an initial version in each module manifest (`app/`, `lab/`, `client/streamlit/`, `client/web/`, `website/`) per [VERSIONING.md](VERSIONING.md).
-- [ ] Tag the repository release `v2.0` — two-part at repo scope, three-part inside modules.
+- [x] Tag the repository release `v2.0` — two-part at repo scope, three-part inside modules.
 
 ---
 
