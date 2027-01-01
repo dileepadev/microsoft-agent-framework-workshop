@@ -1,6 +1,6 @@
 [project]
 name = "opsagent"
-version = "1.0.0"
+version = "1.0.1"
 description = "OpsAgent — the demo agent for the Microsoft Agent Framework workshop."
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
