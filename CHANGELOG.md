@@ -13,6 +13,14 @@ Changes are organized into the following categories:
 
 - Changes for the next release are available in development branches.
 
+## [v2.2] - 2027-01-02
+
+A security update for the Streamlit client. The workshop, the slides and the steps are the same as in v2.1.
+
+### Fixed - v2.2
+
+- `client/streamlit/` 1.0.1: update Pillow to 13.1.0. The old version had known security problems.
+
 ## [v2.1] - 2027-01-01
 
 Security updates for the locked Python packages. The workshop, the slides and the steps are the same as in v2.0.
@@ -88,6 +96,7 @@ chat interfaces and an Azure Functions hosting sample to run locally.
 <!-- e.g., -->
 <!-- Unreleased -->
 <!-- v2.0.0 -->
+<!-- v2.2 -->
 <!-- v2.1 -->
 <!-- v2.0 -->
 <!-- v1.0 -->
@@ -97,3 +106,4 @@ chat interfaces and an Azure Functions hosting sample to run locally.
 [v1.0]: https://github.com/dileepadev/microsoft-agent-framework-workshop/releases/tag/v1.0
 [v2.0]: https://github.com/dileepadev/microsoft-agent-framework-workshop/releases/tag/v2.0
 [v2.1]: https://github.com/dileepadev/microsoft-agent-framework-workshop/releases/tag/v2.1
+[v2.2]: https://github.com/dileepadev/microsoft-agent-framework-workshop/releases/tag/v2.2
